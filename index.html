@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>微观经济学 期末复习</title>
+<style>
+:root{
+  --bg:#edf0f4; --card:#ffffff; --card2:#f6f8fb; --ink:#182338; --muted:#5d6b82;
+  --line:#d8dfea; --blue:#1e50c8; --blue-soft:#e3ebfd; --red:#cf3524; --red-soft:#fdeae7;
+  --green:#117a4c; --green-soft:#e2f4ea; --amber:#9a6206; --amber-soft:#fdf0d7;
+  --paper:#fffdf7; --paper-line:#d9e2ee; --shadow:0 2px 14px rgba(24,35,56,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10151e;--card:#1a2231;--card2:#212c3f;--ink:#e8edf6;--muted:#9fb0c7;
+  --line:#31405a;--blue:#7ea6ff;--blue-soft:#24365c;--red:#ff8a7a;--red-soft:#452622;
+  --green:#5fd598;--green-soft:#1d3a2c;--amber:#f2c266;--amber-soft:#42351a;
+  --paper:#f7f3e8;--paper-line:#c9d4e4;--shadow:0 2px 14px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  font-size:16.5px;line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min-height:2.4rem}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 60px}
+h1,h2,h3{font-family:"Songti SC","STSong","SimSun",serif;line-height:1.35}
+.topbar{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tab{padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15.5px}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab .n{background:var(--red);color:#fff;border-radius:999px;padding:0 7px;font-size:12.5px;margin-left:5px;vertical-align:2px}
+.stats{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.stats b{color:var(--ink);font-size:16px}
+.lede{margin:16px 2px 4px;color:var(--muted);font-size:14.5px}
+.lede b{color:var(--ink)}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:12px 14px;margin:12px 0}
+.frow{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:5px 0}
+.frow .lab{font-size:13px;color:var(--muted);width:44px;flex:none;font-weight:600}
+.chip{padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card2);font-size:14.5px;min-height:38px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){.chip.on{color:#0e1524}}
+.btn{padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14.5px;min-height:40px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+@media (prefers-color-scheme:dark){.btn.primary{color:#0e1524}}
+.btn.danger{color:var(--red);border-color:var(--red)}
+.btn:disabled{opacity:.45;cursor:default}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{padding:7px 15px;font-size:14.5px;background:var(--card);min-height:38px}
+.seg button.on{background:var(--amber-soft);color:var(--amber);font-weight:700}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:16px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px 24px}
+@media (max-width:640px){.qcard{padding:18px 15px}}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px}
+.tag{background:var(--blue-soft);color:var(--blue);border-radius:6px;padding:2px 9px;font-weight:700}
+.tag.type{background:var(--amber-soft);color:var(--amber)}
+.qmeta .sp{margin-left:auto}
+.star{font-size:20px;line-height:1;padding:6px 8px;color:var(--muted)}
+.star.on{color:#e8a100}
+.progress{height:7px;background:var(--card2);border-radius:99px;overflow:hidden;margin-bottom:16px;border:1px solid var(--line)}
+.progress i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .3s}
+.stem{font-size:18px;line-height:1.75;margin:4px 0 16px;white-space:pre-wrap}
+.stem .blank{display:inline-block;min-width:92px;text-align:center;border-bottom:2.5px solid var(--red);color:var(--red);font-weight:700;padding:0 6px}
+.material{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:15.5px;white-space:pre-wrap}
+.material b.t{display:block;margin-bottom:6px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:13px 15px;border:1.5px solid var(--line);
+  border-radius:13px;background:var(--card);font-size:16.5px;line-height:1.55;min-height:52px}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14.5px;background:var(--card2)}
+.opt.sel{border-color:var(--blue);background:var(--blue-soft)}
+.opt.sel .k{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opt.right{border-color:var(--green);background:var(--green-soft)}
+.opt.right .k{background:var(--green);color:#fff;border-color:var(--green)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt.wrong .k{background:var(--red);color:#fff;border-color:var(--red)}
+.opt .mark{margin-left:auto;font-weight:800;flex:none}
+.feedback{margin-top:16px;border-radius:13px;padding:14px 16px;font-size:15.5px;line-height:1.7}
+.feedback.ok{background:var(--green-soft);border:1px solid var(--green)}
+.feedback.no{background:var(--red-soft);border:1px solid var(--red)}
+.feedback.info{background:var(--card2);border:1px solid var(--line)}
+.feedback .hd{font-weight:800;font-size:16.5px;margin-bottom:4px}
+.feedback .ans{white-space:pre-wrap}
+.feedback ul{margin:6px 0;padding-left:20px}
+.qnav{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;align-items:center}
+.qnav .sp{flex:1}
+.side{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px}
+.side h3{margin:2px 0 10px;font-size:15px}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.navgrid button{height:40px;border-radius:9px;border:1.5px solid var(--line);background:var(--card2);font-size:13.5px;font-weight:600;padding:0}
+.navgrid button.cur{outline:2.5px solid var(--blue);outline-offset:1px}
+.navgrid button.ok{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.navgrid button.no{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.navgrid button.done{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.legend{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.9}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1.5px solid var(--line)}
+/* handwriting paper */
+.paperwrap{margin-top:6px}
+.paperbar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.paperbar .grp{display:inline-flex;gap:5px;align-items:center}
+.tool{padding:7px 13px;border-radius:9px;border:1.5px solid var(--line);background:var(--card2);font-size:14px;min-height:38px;font-weight:600}
+.tool.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.swatch{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--line);padding:0;min-height:34px}
+.swatch.on{border-color:var(--blue);outline:2px solid var(--blue-soft)}
+.paper{position:relative;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.paper canvas{display:block;width:100%;height:440px;touch-action:pan-y}
+.paper.finger canvas{touch-action:none}
+.paper.grid{background-image:linear-gradient(var(--paper-line) 1px,transparent 1px),linear-gradient(90deg,var(--paper-line) 1px,transparent 1px);background-size:26px 26px}
+.paper.lines{background-image:linear-gradient(transparent 39px,var(--paper-line) 40px);background-size:100% 40px}
+.paper.lines::before{content:"";position:absolute;left:44px;top:0;bottom:0;width:1.5px;background:#e8a49b;pointer-events:none}
+.paper.big canvas{height:min(78vh,760px)}
+.papernote{font-size:13px;color:var(--muted);margin-top:7px}
+textarea.answer{width:100%;min-height:190px;border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;
+  font:inherit;font-size:16px;line-height:1.7;background:var(--card2);color:var(--ink);resize:vertical}
+.selfrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.selfrow .lab{font-size:14px;color:var(--muted);font-weight:600}
+/* review / wrong */
+.hidden{display:none!important}
+.chap{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin:14px 0;overflow:hidden}
+.chap>summary{padding:16px 20px;font-size:18px;font-weight:700;cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;min-height:52px}
+.chap>summary::-webkit-details-marker{display:none}
+.chap>summary .no{color:var(--red);font-family:Georgia,serif}
+.chap .body{padding:2px 20px 18px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.chap h4{margin:14px 0 7px;font-size:15px;color:var(--blue)}
+.chap ul{margin:0;padding-left:19px}
+.chap li{margin:4px 0;font-size:15px}
+.formula{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:11px 14px;font-size:15px;line-height:2}
+.formula b{color:var(--red)}
+table.terms{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.terms th,table.terms td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+table.terms th{background:var(--card2);font-size:13.5px;color:var(--muted)}
+table.terms td:first-child{font-weight:700;white-space:nowrap}
+@media (max-width:640px){table.terms td:first-child{white-space:normal}
+table.terms th,table.terms td{padding:9px 9px;font-size:14px}
+table.terms td:last-child{white-space:nowrap}}
+.search{width:100%;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink);margin:12px 0}
+.wrongitem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 17px;margin:10px 0;box-shadow:var(--shadow)}
+.wrongitem .m{font-size:13px;color:var(--muted);margin-bottom:4px}
+.wrongitem .q{font-size:15.5px;white-space:pre-wrap}
+.empty{text-align:center;color:var(--muted);padding:46px 16px;font-size:15.5px}
+.score{background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:16px;padding:18px 20px;margin:14px 0}
+.score .big{font-size:34px;font-weight:800;font-family:Georgia,serif}
+.diagram{display:block;margin:8px auto;max-width:340px;width:100%;height:auto}
+.diagram text{font-size:12px;fill:var(--muted);font-family:inherit}
+.diagram .ax{stroke:var(--muted);stroke-width:1.4}
+.diagram .c1{stroke:var(--blue);stroke-width:2.4;fill:none}
+.diagram .c2{stroke:var(--red);stroke-width:2.4;fill:none}
+.diagram .c3{stroke:var(--green);stroke-width:2.2;fill:none}
+.diagram .dash{stroke:var(--muted);stroke-width:1.1;stroke-dasharray:4 4}
+.kbd{font-size:12.5px;color:var(--muted)}
+@media print{.topbar,.filters,.side,.qnav,.paperbar{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="tabs" role="tablist">
+      <button class="tab on" id="tab-practice">刷题练习</button>
+      <button class="tab" id="tab-review">知识速览</button>
+      <button class="tab" id="tab-wrong">错题本<span class="n hidden" id="wrong-count">0</span></button>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+
+  <!-- ============ 练习 ============ -->
+  <section id="view-practice">
+    <p class="lede">按课件六章出题：<b>导论 · 需求供给与均衡价格 · 消费者行为 · 生产理论 · 成本理论 · 完全竞争市场</b>。客观题选完立刻判分看解析；计算、问答、材料题在答题纸上手写（支持电容笔），写完对照标准答案自评。</p>
+    <div class="filters">
+      <div class="frow" id="ch-filters"><span class="lab">章节</span></div>
+      <div class="frow" id="type-filters"><span class="lab">题型</span></div>
+      <div class="frow">
+        <span class="lab">模式</span>
+        <span class="seg" id="mode-seg">
+          <button class="on" data-mode="practice">即时反馈</button>
+          <button data-mode="exam">模拟考试</button>
+        </span>
+        <button class="btn" id="btn-shuffle">🔀 随机打乱</button>
+        <button class="btn" id="btn-unanswered">只看未答</button>
+        <button class="btn hidden" id="btn-submit-exam">交卷判分</button>
+        <span class="kbd" id="timer"></span>
+        <span style="flex:1"></span>
+        <button class="btn danger" id="btn-reset">重置本轮</button>
+      </div>
+    </div>
+    <div id="score-box"></div>
+    <div class="layout">
+      <main class="qcard" id="qcard"></main>
+      <aside class="side">
+        <h3>题号导航 <span id="nav-count" style="color:var(--muted);font-weight:400"></span></h3>
+        <div class="navgrid" id="navgrid"></div>
+        <div class="legend">
+          <span class="dot" style="background:var(--green-soft);border-color:var(--green)"></span>答对
+          <span class="dot" style="background:var(--red-soft);border-color:var(--red)"></span>答错 / 待复习<br>
+          <span class="dot" style="background:var(--blue-soft);border-color:var(--blue)"></span>已作答（模拟中）
+          <span class="dot"></span>未答<br>
+          键盘：A–D 选答案，← → 切题
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ 知识速览 ============ -->
+  <section id="view-review" class="hidden">
+    <p class="lede">考前过一遍：每章<b>核心公式 + 必背结论 + 易错辨析</b>，下方可搜索全部重要名词。</p>
+
+    <details class="chap" open><summary><span class="no">01</span>导论</summary><div class="body">
+      <div class="cols"><div>
+        <h4>必背结论</h4><ul>
+          <li><b>稀缺性</b>：相对于无穷欲望，经济物品/资源总是不足——经济学首要问题是稀缺下<b>资源有效配置与利用</b>（生产什么、如何生产、为谁生产）。</li>
+          <li><b>机会成本</b>：把资源用于某用途所放弃的<b>最高价值</b>替代选择（不是所有放弃之和）。</li>
+          <li>微观＝个量分析、价格理论、资源配置、个体利益最大；宏观＝总量分析、收入理论、资源利用、社会福利最大。</li>
+          <li>理性人假设：约束下追求效用/利润最大化；决策看<b>边际</b>量。</li>
+          <li>“看不见的手”＝市场价格机制（斯密）；“看得见的手”＝政府纠正市场失灵。</li>
+        </ul></div><div>
+        <h4>易错辨析</h4><ul>
+          <li>实证经济学回答“是什么”（可检验）；规范经济学回答“应该是什么”（价值判断）。</li>
+          <li>比较优势看<b>机会成本更低</b>，绝对优势看生产效率更高；贸易双赢源于比较优势。</li>
+          <li>生产可能性曲线凹向原点 ⟺ 边际机会成本递增；曲线上点有效率，内点无效率，外点不可达。</li>
+          <li>发展脉络：重商主义→古典（斯密）→新古典（边际革命、马歇尔均衡价格论）→凯恩斯宏观→新古典综合（萨缪尔森）。</li>
+        </ul></div></div>
+    </div></details>
+
+    <details class="chap"><summary><span class="no">02</span>需求、供给和均衡价格</summary><div class="body">
+      <svg class="diagram" viewBox="0 0 320 210" role="img" aria-label="供求均衡图">
+        <line class="ax" x1="45" y1="15" x2="45" y2="180"/><line class="ax" x1="45" y1="180" x2="300" y2="180"/>
+        <line class="c1" x1="70" y1="35" x2="265" y2="165"/><line class="c2" x1="75" y1="165" x2="260" y2="35"/>
+        <line class="dash" x1="45" y1="100" x2="167" y2="100"/><line class="dash" x1="167" y1="100" x2="167" y2="180"/>
+        <circle cx="167" cy="100" r="4" fill="var(--red)"/>
+        <text x="255" y="160">D</text><text x="252" y="32">S</text><text x="172" y="95">E</text>
+        <text x="18" y="104">P₀</text><text x="158" y="197">Q₀</text><text x="28" y="24">P</text><text x="292" y="197">Q</text>
+      </svg>
+      <div class="formula">
+        需求 Q<sub>d</sub>=a−bP　供给 Q<sub>s</sub>=−c+dP　均衡 Q<sub>d</sub>=Q<sub>s</sub><br>
+        需求价格弹性 <b>E<sub>d</sub>=−(ΔQ/ΔP)·(P/Q)</b>；点弹性 E<sub>d</sub>=−(dQ/dP)·(P/Q)；弧弹性用<b>中点公式</b><br>
+        收入弹性 E<sub>I</sub>：&lt;0 低档品，0~1 必需品，&gt;1 奢侈品　交叉弹性 E<sub>xy</sub>：&gt;0 替代，&lt;0 互补，=0 独立<br>
+        恩格尔系数＝食物支出／总支出（收入↑则↓）
+      </div>
+      <div class="cols"><div>
+        <h4>必背结论</h4><ul>
+          <li>需求/供给都须“<b>愿意而且能够</b>”；需求价格＝愿付最高价，供给价格＝愿接受最低价。</li>
+          <li><b>供求定理</b>：需求变动→P、Q 同方向；供给变动→P 反方向、Q 同方向。</li>
+          <li>最高限价（&lt;均衡价）→<b>短缺</b>；最低限价/支持价格（&gt;均衡价）→<b>过剩</b>。</li>
+          <li>税收负担落在<b>更缺乏弹性</b>一方，与向谁征税无关。</li>
+          <li>谷贱伤农：农产品需求缺乏弹性，丰收供给↑→价格大跌→总收益↓。</li>
+        </ul></div><div>
+        <h4>易错辨析</h4><ul>
+          <li>自身价格变＝<b>需求量</b>变动（沿曲线移动）；非价格因素变＝<b>需求</b>变动（曲线平移）。供给同理。</li>
+          <li>弹性与斜率不同：E<sub>d</sub> 还取决于 P/Q；线性需求曲线上越靠左上弹性越大，中点 E<sub>d</sub>=1。</li>
+          <li>E<sub>d</sub>&gt;1 降价增收；E<sub>d</sub>&lt;1 涨价增收；E<sub>d</sub>=1 总收益最大。</li>
+          <li>过原点的直线供给曲线 E<sub>s</sub>=1；切线交纵轴 E<sub>s</sub>&gt;1，交横轴 E<sub>s</sub>&lt;1。</li>
+          <li>预期涨价：现在需求↑、供给↓（囤货惜售）。</li>
+        </ul></div></div>
+    </div></details>
+
+    <details class="chap"><summary><span class="no">03</span>消费者行为理论</summary><div class="body">
+      <svg class="diagram" viewBox="0 0 320 210" role="img" aria-label="无差异曲线与预算线">
+        <line class="ax" x1="45" y1="15" x2="45" y2="180"/><line class="ax" x1="45" y1="180" x2="300" y2="180"/>
+        <line class="c2" x1="60" y1="35" x2="275" y2="172"/>
+        <path class="c1" d="M75,45 Q95,130 190,150 T290,162"/>
+        <path class="c3" d="M60,95 Q85,155 165,168 T285,176"/>
+        <circle cx="140" cy="106" r="4" fill="var(--red)"/>
+        <text x="148" y="102">E</text><text x="262" y="148">U₂</text><text x="262" y="172">U₁</text>
+        <text x="28" y="24">Y</text><text x="292" y="197">X</text><text x="52" y="30">I/P<sub>Y</sub></text><text x="248" y="197">I/P<sub>X</sub></text>
+      </svg>
+      <div class="formula">
+        基数均衡 <b>MU<sub>X</sub>/P<sub>X</sub>=MU<sub>Y</sub>/P<sub>Y</sub>=λ</b>，且 P<sub>X</sub>X+P<sub>Y</sub>Y=I<br>
+        序数均衡 <b>MRS<sub>XY</sub>=MU<sub>X</sub>/MU<sub>Y</sub>=P<sub>X</sub>/P<sub>Y</sub></b>（无差异曲线与预算线相切）<br>
+        预算线斜率 −P<sub>X</sub>/P<sub>Y</sub>，截距 I/P<sub>Y</sub>、I/P<sub>X</sub>　消费者剩余 CS=∫<sub>0</sub><sup>Q₀</sup>f(Q)dQ−P₀Q₀<br>
+        总效应＝<b>替代效应＋收入效应</b>；替代效应恒与价格反方向
+      </div>
+      <div class="cols"><div>
+        <h4>必背结论</h4><ul>
+          <li>MU 递减；MU=0 时 TU 最大，MU 为 TU 曲线斜率。水与钻石悖论由此解释（看边际不看总效用）。</li>
+          <li>无差异曲线：布满坐标系、不相交、斜率为负、<b>凸向原点</b>（MRS 递减）。</li>
+          <li>完全替代品 MRS 为常数（直线）；完全互补品 U=min{aX,bY}（直角）。</li>
+          <li>偏好假设：完全性、可传递性、非饱和性。</li>
+          <li>价格—消费曲线 PCC 推导个人需求曲线；收入—消费曲线 ICC 推导恩格尔曲线。</li>
+        </ul></div><div>
+        <h4>易错辨析</h4><ul>
+          <li>正常品：替代、收入效应同向（价↓量↑）；普通低档品反向但替代&gt;收入；<b>吉芬品</b>收入&gt;替代，需求曲线向右上方倾斜。</li>
+          <li>吉芬品<b>一定是</b>低档品，低档品不一定是吉芬品。</li>
+          <li>消费者剩余是<b>主观心理评价</b>，与市场价格反相关，不是实际收入增加。</li>
+          <li>收入变→预算线平行移动；一种商品价格变→预算线绕另一截距旋转。</li>
+          <li>基数与序数均衡结论一致：最后一元钱的边际效用相等。</li>
+        </ul></div></div>
+    </div></details>
+
+    <details class="chap"><summary><span class="no">04</span>生产理论</summary><div class="body">
+      <div class="formula">
+        AP<sub>L</sub>=TP<sub>L</sub>/L　MP<sub>L</sub>=ΔTP/ΔL（TP 斜率；AP 为原点射线斜率）<br>
+        MRTS<sub>LK</sub>=−ΔK/ΔL=<b>MP<sub>L</sub>/MP<sub>K</sub></b>　等成本线斜率 −w/r<br>
+        最优组合 <b>MRTS<sub>LK</sub>=w/r ⟺ MP<sub>L</sub>/w=MP<sub>K</sub>/r</b>（等产量线与等成本线相切）<br>
+        柯布—道格拉斯 Q=AL<sup>α</sup>K<sup>β</sup>：α+β&gt;1 规模报酬递增，=1 不变，&lt;1 递减
+      </div>
+      <div class="cols"><div>
+        <h4>必背结论</h4><ul>
+          <li>边际报酬递减：技术不变、其他要素不变，可变要素增至一定程度后 MP 递减。</li>
+          <li>MP&gt;AP→AP↑；MP&lt;AP→AP↓；MP=AP→AP 最大；MP=0→TP 最大。</li>
+          <li>生产三阶段：Ⅰ MP&gt;AP，Ⅱ AP&gt;MP&gt;0（<b>合理区</b>），Ⅲ MP&lt;0。</li>
+          <li>等产量曲线性质同无差异曲线；凸向原点源于 MRTS 递减。</li>
+          <li>扩展线：要素价格、技术不变时各产量下最优组合点的轨迹。</li>
+        </ul></div><div>
+        <h4>易错辨析</h4><ul>
+          <li>短期/长期划分标准是<b>能否调整全部要素</b>，不是时间长短。</li>
+          <li>规模报酬看<b>所有要素同比例</b>变化；边际报酬递减只变一种要素，别混。</li>
+          <li>固定比例（里昂惕夫）Q=A·min{L/a,K/b}，等产量线直角；线性 Q=aL+bK 为完全替代。</li>
+          <li>理性厂商不会停在第Ⅰ阶段（增投可变要素能同时提高两种要素效率）也不会进第Ⅲ阶段。</li>
+        </ul></div></div>
+    </div></details>
+
+    <details class="chap"><summary><span class="no">05</span>成本理论</summary><div class="body">
+      <svg class="diagram" viewBox="0 0 320 210" role="img" aria-label="短期成本曲线">
+        <line class="ax" x1="45" y1="15" x2="45" y2="180"/><line class="ax" x1="45" y1="180" x2="300" y2="180"/>
+        <path class="c2" d="M70,150 Q140,95 185,105 T285,35"/>
+        <path class="c1" d="M75,105 Q160,72 215,88 T290,120"/>
+        <path class="c3" d="M80,140 Q165,108 220,122 T290,150"/>
+        <path class="dash" d="M70,60 Q150,150 290,168"/>
+        <text x="272" y="32">MC</text><text x="272" y="112">AC</text><text x="268" y="146">AVC</text><text x="262" y="182">AFC</text>
+        <text x="26" y="24">C</text><text x="292" y="197">Q</text>
+      </svg>
+      <div class="formula">
+        经济成本＝<b>显性成本＋隐性成本</b>；经济利润＝收益−经济成本；会计利润＝收益−显性成本<br>
+        STC=TFC+TVC　AC=AFC+AVC　<b>MC=ΔTC/ΔQ=ΔTVC/ΔQ</b>（与 TFC 无关）<br>
+        MC=w/MP<sub>L</sub>　AVC=w/AP<sub>L</sub>（与生产曲线反方向对应）<br>
+        LTC、LAC 是 STC、SAC 的<b>包络线</b>；LMC 与 LAC 交于 LAC 最低点
+      </div>
+      <div class="cols"><div>
+        <h4>必背结论</h4><ul>
+          <li>正常利润是<b>隐性成本的一部分</b>，不包含在经济利润中；经济利润≥0 资源配置才合理。</li>
+          <li>会计利润 &gt; 经济利润（差额为隐性成本）。</li>
+          <li>MC 先降后升（U 形）源于边际报酬先递增后递减；MC 穿过 AVC、AC 各自最低点。</li>
+          <li>SAC 的 U 形源于边际报酬递减；LAC 的 U 形源于<b>规模经济/不经济</b>。</li>
+          <li>外在经济/不经济使整条 LAC 曲线下移/上移。</li>
+        </ul></div><div>
+        <h4>易错辨析</h4><ul>
+          <li>自有资金利息、自有房屋租金、自己劳动报酬都是<b>隐性成本</b>（机会成本），账面不出现。</li>
+          <li>AFC 随产量增加一直下降（双曲线），不呈 U 形。</li>
+          <li>LAC 下降段切于 SAC 最低点<b>左侧</b>，上升段切于右侧，仅最低点两最低点重合。</li>
+          <li>LMC 不是 SMC 的包络线；LTC/LAC 才是包络线。</li>
+          <li>不变/可变成本只是<b>短期</b>概念，长期一切成本可变。</li>
+        </ul></div></div>
+    </div></details>
+
+    <details class="chap"><summary><span class="no">06</span>完全竞争市场</summary><div class="body">
+      <div class="formula">
+        厂商需求曲线水平：<b>d=AR=MR=P</b>；TR=P·Q 为过原点直线<br>
+        利润最大化 <b>MR=MC</b>（二阶 MR′&lt;MC′），适用于一切市场结构、长短期<br>
+        短期供给曲线＝<b>SMC 曲线上 ≥AVC 最低点</b>的部分；行业供给为各厂商水平加总<br>
+        长期均衡 <b>MR=LMC=LAC=SMC=SAC</b>（=AR=P），经济利润＝0<br>
+        生产者剩余＝实际接受总支付−愿接受最小总支付＝TR−TVC（短期）
+      </div>
+      <div class="cols"><div>
+        <h4>必背结论</h4><ul>
+          <li>完全竞争四条件：大量买卖者、产品同质、资源完全流动、信息完全 → 价格接受者。</li>
+          <li>短期五种情形：P&gt;SAC 盈利；P=SAC 收支相抵；AVC&lt;P&lt;SAC 亏损但继续生产；P=AVC 停止营业点；P&lt;AVC 停产。</li>
+          <li>亏损继续生产的理由：收益补完可变成本后还能弥补部分不变成本。</li>
+          <li>长期调整两条线：最优规模选择（MR=LMC=SMC）＋厂商进出行业。</li>
+          <li>长期均衡时成本最低、价格最低，资源配置最有效率。</li>
+        </ul></div><div>
+        <h4>易错辨析</h4><ul>
+          <li>市场需求曲线向右下方倾斜，<b>单个厂商</b>需求曲线水平，别混。</li>
+          <li>MR=MC 只保证“处境最好”（利润最大或亏损最小），不保证一定盈利。</li>
+          <li>长期利润为零指<b>经济利润</b>为零，正常利润仍在成本中已获补偿。</li>
+          <li>停止营业点看 AVC 不是 SAC；收支相抵点看 SAC 最低点。</li>
+          <li>市场结构划分依据：厂商数目、产品差别、对价格控制程度、进出难易。</li>
+        </ul></div></div>
+    </div></details>
+
+    <h2 style="margin:26px 0 4px">重要名词速记</h2>
+    <input class="search" id="term-search" type="search" placeholder="搜索名词，如：弹性、剩余、边际…">
+    <div style="overflow-x:auto"><table class="terms" id="term-table">
+      <thead><tr><th>名词</th><th>一句话定义</th><th>章</th></tr></thead><tbody></tbody>
+    </table></div>
+  </section>
+
+  <!-- ============ 错题本 ============ -->
+  <section id="view-wrong" class="hidden">
+    <p class="lede">客观题答错、主观题自评“还需复习”的题目会自动收进这里。重练答对/自评掌握后自动移出。</p>
+    <div class="frow" style="margin:12px 0">
+      <button class="btn primary" id="btn-retry-wrong">重练全部错题</button>
+      <button class="btn" id="btn-copy-wrong">复制错题清单</button>
+      <button class="btn" id="btn-download-wrong">下载错题 .txt</button>
+      <span class="kbd" id="copy-note"></span>
+    </div>
+    <div id="wrong-list"></div>
+  </section>
+</div>
+<script>
+"use strict";
+var CHAPTERS=["","导论","需求、供给和均衡价格","消费者行为理论","生产理论","成本理论","完全竞争市场"];
+var TYPES={fill:"选词填空",single:"单选题",multi:"多选题",judge:"判断题",calc:"计算题",qa:"问答题",case:"材料分析题"};
+var Q=[];
+function add(ch,type,q,opts,ans,exp){Q.push({id:Q.length+1,ch:ch,type:type,q:q,opts:opts,ans:ans,exp:exp});}
+
+/* ================= 第一章 导论 ================= */
+add(1,"fill","名词解释：相对于人的无穷无尽的欲望而言，经济物品或生产这些物品的资源总是不足的，这称为资源的____。",["稀缺性","流动性","互补性","边际性"],0,"稀缺性是经济学产生的前提，首要问题是如何在稀缺条件下实现资源的有效配置和利用。");
+add(1,"fill","名词解释：当把一定经济资源用于生产某种产品时，所放弃的别种产品的数量（或最高价值的替代选择），称为____。",["会计成本","机会成本","沉没成本","固定成本"],1,"机会成本只算放弃的最高价值一项，不是所有放弃选项之和。");
+add(1,"fill","亚当·斯密所说的引导个人追求私利却促进社会利益的“____”，实质是市场价格机制。",["看得见的手","有形之手","看不见的手","政府之手"],2,"“看不见的手”＝价格机制；“看得见的手”指政府干预，建立在市场失灵基础上。");
+add(1,"fill","经济决策主体充满理智、精于判断计算，在约束条件下追求效用或利润最大化，这一基本假定称为____。",["完全信息假设","理性人假设","充分就业假设","同质产品假设"],1,"理性人假设是微观经济学的基本假定，消费者追求效用最大、企业追求利润最大。");
+add(1,"single","微观经济学研究的核心问题是（　）。",["国民收入的决定","资源配置","经济增长","通货膨胀治理"],1,"微观解决资源配置（价格理论），宏观解决资源利用（收入理论）。");
+add(1,"single","下列属于实证经济学命题的是（　）。",["政府应当提高最低工资","提高最低工资会使部分低技能工人失业","收入分配应当更加公平","垄断是不道德的"],1,"实证命题回答“是什么”、可检验；带“应当”的价值判断属规范经济学。");
+add(1,"single","小王用周末时间去兼职赚了300元，而不是去听一场免费讲座。他兼职的机会成本是（　）。",["300元","0元","放弃讲座所能获得的价值","兼职付出的体力"],2,"机会成本是放弃的最高价值替代选择，这里是听讲座的价值，而非得到的300元。");
+add(1,"single","生产可能性曲线以内的点表示（　）。",["资源未被充分利用，存在无效率","生产技术不可达","资源配置最优","机会成本为零"],0,"曲线上点为有效率，内点资源闲置/无效率，外点在现有技术下不可达。");
+add(1,"single","甲生产1个苹果的机会成本是2个梨，乙生产1个苹果的机会成本是1个梨。则（　）。",["甲在苹果生产上有比较优势","乙在苹果生产上有比较优势","两人无法通过贸易获益","甲在两种产品上都有比较优势"],1,"比较优势看机会成本更低：乙产苹果机会成本更低，甲在梨上有比较优势，贸易可双赢。");
+add(1,"single","“理性人考虑边际量”意味着决策时应比较（　）。",["总收益与总成本","平均收益与平均成本","额外一单位行动的边际收益与边际成本","过去已付出的成本与收益"],2,"边际分析比较增量：MB≥MC 时行动才值得。水的总效用大但边际效用小，解释了价值悖论。");
+add(1,"multi","资源配置要解决的三个基本问题是（　）。",["生产什么和生产多少","如何生产","为谁生产","如何实现充分就业"],[0,1,2],"前三项是资源配置问题；充分就业、物价稳定、经济增长属资源利用问题。");
+add(1,"multi","微观经济学与宏观经济学的比较，正确的有（　）。",["微观是个量分析，宏观是总量分析","微观研究中心是市场价格，宏观是国民收入","微观基本假设含资源稀缺、充分就业","两者理论依据都是凯恩斯主义"],[0,1,2],"微观理论依据是新古典经济学，宏观是凯恩斯主义经济学。");
+add(1,"multi","下列属于经济学十大原理中“人们如何相互作用”范畴的有（　）。",["贸易能使每个人状况更好","市场通常是组织经济活动的一种好方法","政府有时能改善市场结果","人们面临权衡取舍"],[0,1,2],"权衡取舍属“个人如何做决策”；相互作用包括贸易、市场、政府三条。");
+add(1,"judge","只要资源是稀缺的，就必须作出选择，选择必然意味着权衡取舍。",["正确","错误"],0,"稀缺→选择→机会成本，这是经济学的逻辑起点。");
+add(1,"judge","比较优势原理只适用于一国在两种产品上都处于劣势时才成立。",["正确","错误"],1,"只要机会成本不同就存在比较优势，即使一方两种产品都有绝对优势，贸易仍可双赢。");
+add(1,"judge","经济模型是对现实的简明表达，假设越贴近现实的每一个细节，模型就越好。",["正确","错误"],1,"模型是高度抽象与概括，关键在抓住主要变量关系并能解释/预测，而非复制细节。");
+add(1,"judge","西方经济学经历了重商主义、古典经济学、新古典经济学和当代西方经济学的发展。",["正确","错误"],0,"古典以斯密《国富论》为标志，新古典含边际革命与马歇尔的均衡价格论。");
+add(1,"calc","某经济的生产可能性组合如下表（X、Y 为两种产品产量）：\nA：X=0，Y=15；B：X=1，Y=14；C：X=2，Y=12；D：X=3，Y=9；E：X=4，Y=5；F：X=5，Y=0。\n（1）从 C 点移动到 D 点，多生产1单位 X 的机会成本是多少？\n（2）从 D 点移动到 E 点呢？这说明了什么规律？\n（3）若实际生产组合为 X=2、Y=10，处于什么状态？",null,
+"（1）C(2,12)→D(3,9)：X 增加1，Y 减少 12−9=3，机会成本为 3 单位 Y。\n（2）D(3,9)→E(4,5)：机会成本为 9−5=4 单位 Y。机会成本随 X 产量增加而递增，即边际机会成本递增，生产可能性曲线凹向原点（向外凸出）。原因是资源并非同等适用于两种产品，越往后转产的资源越不适合生产 X。\n（3）X=2 时最多可产 Y=12，实际只产10，位于曲线以内，资源未充分利用、存在无效率（可能存在失业或闲置）。",
+"评分要点：机会成本用放弃的 Y 数量计量；答出“递增”并联系曲线形状；内点＝无效率。");
+add(1,"qa","简述微观经济学与宏观经济学的区别。",null,
+"①研究对象：微观是家庭、企业、单个市场等个体经济单位；宏观是国民经济总体。\n②解决问题：微观是资源配置，宏观是资源利用。\n③核心理论/研究中心：微观是价格决定（价格理论），宏观是国民收入决定（收入理论）。\n④基本假设：微观假定资源稀缺、充分就业；宏观面对需求不足、存在失业。\n⑤分析方法：微观是个量分析，宏观是总量分析。\n⑥主要目标：微观是个体利益最大化，宏观是社会福利最大化。\n两者互为补充：微观以充分就业为前提，宏观研究不同就业水平。",
+"答出对象、问题、中心、假设、方法五项对比即可，表格形式更清晰。");
+add(1,"qa","为什么说“某种东西的成本是为了得到它所放弃的东西”？请结合机会成本说明决策时应注意什么。",null,
+"这是曼昆十大原理之二。成本不只是实际花掉的钱，而是放弃的最高价值替代选择，即机会成本。\n决策时注意：①显性支出之外还要计入隐性机会成本，如自有资金利息、自己时间的报酬；②只比较边际收益与边际成本，已付出且不可收回的沉没成本不应影响当前决策；③不同人、不同时点机会成本不同，同一选择的“成本”因人而异。",
+"核心：机会成本定义＋决策含义（计隐性成本、看边际、弃沉没成本）。");
+add(1,"case","材料：新疆阿勒泰一块陨石（“骆驼金”）落在牧场。陨石爱好者主张“无主物、先占先得”；牧场主人主张落在自家牧场应归自己；政府依据矿产资源法主张矿产资源归国家所有。\n问题：（1）各方争论的实质是什么经济学问题？（2）用成本—收益与理性人假定分析各方行为。（3）产权界定不清会带来什么后果？",null,
+"（1）实质是稀缺资源的产权归属与资源配置问题：谁有权使用、收益和处置这块陨石，决定资源最终流向何种用途。\n（2）各方都是理性人，在既定规则下追求自身利益最大化：爱好者强调先占以降低取得成本，牧场主强调土地权利以获得收益，政府强调国有以维护公共利益与管理秩序；规则不同，各方的成本—收益计算与行为就不同——人们会对激励作出反应。\n（3）产权不清会导致争夺、诉讼等交易费用上升，资源可能闲置或被过度攫取，配置无效率；清晰产权＋可交易，能使资源流向评价最高者，实现有效配置。这也是政府“看得见的手”界定和保护产权的意义。",
+"要点：稀缺与产权、理性人成本收益、激励、交易费用与配置效率。");
+
+/* ================= 第二章 需求供给均衡 ================= */
+add(2,"fill","名词解释：消费者在一定时期内、在各种可能的价格水平下愿意而且能够购买的商品数量，称为____。",["需求量","需求","供给","均衡数量"],1,"“需求”是整条需求曲线（价格—数量的对应关系）；某一价格下对应的数量叫需求量。");
+add(2,"fill","名词解释：一种商品需求量的相对变动对于该商品价格相对变动的反应程度，称为需求的____。",["收入弹性","交叉弹性","价格弹性","供给弹性"],2,"E_d=−(ΔQ/ΔP)·(P/Q)，为负数、无量纲，大小由 ΔQ/ΔP 与 P/Q 共同决定。");
+add(2,"fill","政府规定的某种产品的最高价格称为____，其目的是抑制价格上涨、限制垄断损害消费者。",["支持价格","最低限价","最高限价（限制价格）","均衡价格"],2,"最高限价低于均衡价会造成短缺；最低限价（支持价格）高于均衡价会造成过剩。");
+add(2,"fill","收入增加时食物支出在收入中所占比例减少，这一规律称为____，其衡量指标为食物支出／总支出。",["恩格尔定律","需求定理","供求定理","边际效用递减规律"],0,"恩格尔系数越小，生活水平通常越高。");
+add(2,"single","其他条件不变，某种商品价格上升将导致（　）。",["需求增加","需求减少","需求量增加","需求量减少"],3,"自身价格变动引起需求量变动（沿曲线移动），且与价格反方向。");
+add(2,"single","下列哪项会使某商品的需求曲线向右平移？（　）",["该商品价格下降","消费者预期该商品价格将上涨","生产成本上升","替代品价格下降"],1,"预期涨价使当前需求增加（曲线右移）；价格下降只是沿曲线移动；成本影响供给。");
+add(2,"single","供给增加、需求不变时，均衡价格和均衡数量的变化是（　）。",["价格上升，数量增加","价格下降，数量增加","价格上升，数量减少","价格下降，数量减少"],1,"供求定理：供给变动与均衡价格反方向、与均衡数量同方向。");
+add(2,"single","需求和供给同时增加时（　）。",["均衡价格必上升","均衡数量必增加，价格不确定","均衡数量必减少","价格和数量都不确定"],1,"两者都推高数量故 Q 必增；价格一升一降，取决于变动幅度。");
+add(2,"single","某商品需求价格弹性 |E_d|=0.4，厂商想增加总收益应（　）。",["降价","涨价","价格不变多做广告","无法判断"],1,"缺乏弹性时涨价使需求量下降比例更小，TR=P·Q 上升；富有弹性则应降价。");
+add(2,"single","商品 X 与 Y 的交叉弹性 E_xy<0，则 X 与 Y 是（　）。",["替代品","互补品","独立品","低档品"],1,"E_xy>0 替代，<0 互补（如汽车与汽油），=0 相互独立。");
+add(2,"single","对需求缺乏弹性的商品征税，税收负担（　）。",["主要由生产者承担","主要由消费者承担","平均分担","与弹性无关"],1,"负担落在更缺乏弹性一方；与向买方还是卖方征税无关。");
+add(2,"multi","影响需求价格弹性的因素包括（　）。",["商品的重要程度","可替代程度","消费支出占总支出比重","调整时间的长短"],[0,1,2,3],"越不重要、替代品越多、支出占比越大、调整时间越长，弹性越大。");
+add(2,"multi","下列关于弹性的说法正确的有（　）。",["收入弹性为负的是低档品","0<收入弹性<1 的是必需品","供给弹性系数通常为正","弹性大小只由需求曲线斜率决定"],[0,1,2],"弹性还取决于 P/Q，与斜率有联系但不同。");
+add(2,"multi","最高限价政策可能带来的后果有（　）。",["商品短缺","排队、黑市、配给","商品过剩","生产者供给量减少"],[0,1,3],"限价低于均衡价：需求量>供给量出现短缺，需配给等手段解决。");
+add(2,"judge","需求曲线向右下方倾斜，说明价格越低，消费者愿意购买的数量越多。",["正确","错误"],0,"这正是需求定理：其他条件不变，需求量与价格反方向变动。");
+add(2,"judge","线性需求曲线上各点的弹性都相等。",["正确","错误"],1,"斜率相同但 P/Q 不同，左上弹性大、右下弹性小，中点处弹性为1。");
+add(2,"judge","供给量的变动表现为供给曲线本身的平移。",["正确","错误"],1,"自身价格引起供给量变动是沿曲线移动；非价格因素引起供给变动才是曲线平移。");
+add(2,"judge","市场需求曲线是单个消费者需求曲线的水平加总。",["正确","错误"],0,"在每一价格水平上把各消费者需求量相加；市场供给同理水平加总。");
+add(2,"calc","某商品市场需求函数 Q_d=100−2P，供给函数 Q_s=−20+4P。\n（1）求均衡价格与均衡数量。\n（2）若政府实行最高限价 P=15，市场出现短缺还是过剩？数量多少？\n（3）若消费者收入增加使需求变为 Q_d=130−2P，新均衡如何变化？",null,
+"（1）令 Q_d=Q_s：100−2P=−20+4P，6P=120，P₀=20，Q₀=100−40=60。\n（2）P=15 时 Q_d=100−30=70，Q_s=−20+60=40，需求量>供给量，短缺 70−40=30。\n（3）130−2P=−20+4P，6P=150，P=25，Q=130−50=80。需求增加使均衡价格与均衡数量同方向上升（20→25，60→80），验证供求定理。",
+"要点：均衡令供求相等；限价分别代入供求函数比较；结论联系供求定理。");
+add(2,"calc","某商品需求函数 Q_d=120−3P。\n（1）求 P=20 与 P=30 时的需求价格点弹性（取绝对值）。\n（2）价格从20涨到30时，总收益如何变化？为什么？\n（3）总收益最大时价格为多少？",null,
+"（1）dQ/dP=−3。P=20 时 Q=60，|E_d|=3×20/60=1；P=30 时 Q=30，|E_d|=3×30/30=3。\n（2）P=20 时 TR=20×60=1200；P=30 时 TR=30×30=900，总收益减少。因为涨价区间需求富有弹性（|E_d|>1），需求量下降比例大于价格上升比例。\n（3）|E_d|=1 时 TR 最大，即 3P/(120−3P)=1，P=20（需求曲线中点），TR_max=1200。",
+"要点：点弹性公式 E_d=−(dQ/dP)(P/Q)；弹性与总收益关系；中点弹性为1。");
+add(2,"calc","某商品需求价格 P_D=160−2Q，供给价格 P_S=−40+2Q（单位：美分）。政府对每单位商品征收20美分从量税。\n（1）税前均衡价格与数量？\n（2）税后消费者支付价格、生产者得到的价格与交易量？\n（3）消费者与生产者各承担多少税收？",null,
+"（1）160−2Q=−40+2Q，Q₀=50，P₀=160−100=60 美分。\n（2）税后 P_D=P_S+20：160−2Q=−40+2Q+20，Q=45。消费者支付 P_D=160−90=70 美分，生产者得 P_S=−40+90=50 美分。\n（3）消费者承担 70−60=10 美分，生产者承担 60−50=10 美分，各半（本例供求弹性对称）。一般结论：负担更多落在缺乏弹性一方，与向谁征税无关。",
+"要点：税后买价=卖价+税额；负担=与税前价之差。");
+add(2,"qa","区分“需求量的变动”与“需求的变动”，并各举一例。",null,
+"需求量的变动：由商品自身价格变动引起的需求数量变化，表现为沿同一条需求曲线移动。如苹果价格从10元降到8元，需求量从8千克增至11千克。\n需求的变动：由价格以外的因素（收入、偏好、相关商品价格、预期、政策等）引起，表现为整条需求曲线平移。如消费者收入提高（正常品）或预期涨价，同一价格下需求量增加，曲线右移。\n供给量的变动与供给的变动同理区分。",
+"判别标准：动因是自身价格还是非价格因素；图形是沿曲线移动还是曲线平移。");
+add(2,"qa","简述需求价格弹性与销售收入的关系，并说明厂商定价策略。",null,
+"TR=P·Q。①|E_d|>1（富有弹性）：降价使需求量上升比例更大，TR 增加；涨价 TR 减少——宜薄利多销。②|E_d|<1（缺乏弹性）：涨价 TR 增加，降价 TR 减少——宜适当提价。③|E_d|=1：价格变动 TR 不变，此时 TR 最大。\n因此定价前先判断弹性：奢侈品、替代品多的商品弹性大宜降价促销；生活必需品、农产品弹性小，降价反而减收。",
+"答全三种情形及对应策略。");
+add(2,"case","材料：某年风调雨顺，粮食大丰收，供给大幅增加，但农民收入反而下降，出现“谷贱伤农”。与此同时，阳光葡萄、椰子水等网红农产品因需求骤增价格大幅上涨。\n问题：（1）用供求模型解释两种现象。（2）为什么丰收反而减收？关键条件是什么？（3）政府可采取哪些措施缓解“谷贱伤农”？",null,
+"（1）粮食丰收使供给曲线右移，需求不变时均衡价格下降、数量增加；网红产品需求曲线右移，均衡价格与数量同方向上升。市场供求是价格变动的主要因素。\n（2）农产品是生活必需品，需求价格弹性小（|E_d|<1）：供给增加使价格大幅下跌，需求量只小幅增加，TR=P·Q 下降，即增产不增收。关键条件正是需求缺乏弹性。\n（3）最低限价/支持价格收购、储备调节、补贴农民、发展深加工与品牌提高需求弹性与附加值、引导种植结构避免一哄而上等；同时注意支持价格会带来过剩，需配套收购储存消化。",
+"要点：供求移动方向、缺乏弹性与 TR、支持价格及过剩处理。");
+
+/* ================= 第三章 消费者行为 ================= */
+add(3,"fill","名词解释：消费者在一定时间内增加一单位商品消费所得到的效用增加量，称为____。",["总效用","边际效用","消费者剩余","边际替代率"],1,"MU=ΔTU/ΔQ；MU 递减，MU=0 时 TU 最大。");
+add(3,"fill","名词解释：在偏好既定条件下，能给消费者带来同等满足程度的两种商品不同数量组合的轨迹，称为____。",["预算线","需求曲线","无差异曲线","等产量曲线"],2,"无差异曲线不相交、斜率为负、凸向原点，离原点越远效用越高。");
+add(3,"fill","名词解释：消费者愿意支付的最高总价格与实际支付总价格之间的差额，称为____。",["生产者剩余","消费者剩余","经济利润","正常利润"],1,"消费者剩余是主观心理评价，与市场价格反相关。");
+add(3,"fill","价格下降时，剔除效用水平变化、仅因相对价格变化引起的需求量变化，称为____。",["收入效应","替代效应","总效应","规模效应"],1,"总效应＝替代效应＋收入效应；替代效应恒与价格反方向变动。");
+add(3,"single","当边际效用 MU=0 时（　）。",["总效用最小","总效用最大","平均效用最大","消费者达到均衡"],1,"MU 为 TU 曲线斜率：MU>0 时 TU 增，MU<0 时 TU 减，MU=0 时 TU 最大（饱和点）。");
+add(3,"single","消费者均衡的序数效用条件是（　）。",["MU_X=MU_Y","MRS_XY=P_X/P_Y","P_X=P_Y","MRS_XY 为常数"],1,"无差异曲线与预算线相切：边际替代率等于价格之比，且组合位于预算线上。");
+add(3,"single","若 MU_X/P_X < MU_Y/P_Y，理性消费者应（　）。",["增加 X、减少 Y","减少 X、增加 Y","同时增加 X 和 Y","保持不变"],1,"最后一元钱买 Y 效用更大，应把支出从 X 转向 Y，直至两者相等。");
+add(3,"single","预算线斜率的绝对值等于（　）。",["收入与价格之比","两种商品价格之比 P_X/P_Y","边际替代率","效用之比"],1,"预算线方程 Y=−(P_X/P_Y)X+I/P_Y，斜率 −P_X/P_Y；均衡时才等于 MRS。");
+add(3,"single","吉芬商品需求曲线向右上方倾斜的原因是（　）。",["替代效应大于收入效应","收入效应大于替代效应且方向相反","两种效应同方向","边际效用递增"],1,"吉芬品是特殊低档品：价涨使实际收入下降，低档品需求反而大增，盖过替代效应。");
+add(3,"single","完全互补品的无差异曲线形状是（　）。",["向右下方倾斜的直线","直角形（L 形）","凸向原点的曲线","水平线"],1,"U=min{aX,bY}，必须按固定比例使用；完全替代品才是直线。");
+add(3,"multi","序数效用论关于偏好的基本假定包括（　）。",["完全性","可传递性","非饱和性","效用可加总求和"],[0,1,2],"效用可计量加总的是基数效用论；序数论只比较顺序等级。");
+add(3,"multi","无差异曲线的特点有（　）。",["任意两条不能相交","斜率为负","凸向原点","离原点越远代表效用越低"],[0,1,2],"离原点越远效用越高（非饱和性）。");
+add(3,"multi","关于正常品、低档品与吉芬品，正确的有（　）。",["正常品替代与收入效应同方向","普通低档品替代效应大于收入效应","吉芬品一定是低档品","低档品一定是吉芬品"],[0,1,2],"只有收入效应超过替代效应的低档品才成为吉芬品。");
+add(3,"judge","基数效用论与序数效用论得出的消费者均衡条件本质一致。",["正确","错误"],0,"MRS=MU_X/MU_Y=P_X/P_Y ⟺ MU_X/P_X=MU_Y/P_Y，都是最后一元钱边际效用相等。");
+add(3,"judge","消费者收入增加时，预算线向右平行移动。",["正确","错误"],0,"价格不变、收入变：斜率不变，截距同比例变化，平行移动。");
+add(3,"judge","边际替代率递减是无差异曲线凸向原点的原因。",["正确","错误"],0,"X 越多，其边际效用越低，愿放弃的 Y 越少，曲线越平坦。");
+add(3,"judge","消费者剩余增加意味着消费者实际货币收入增加了。",["正确","错误"],1,"它是愿付与实付之差的主观福利评价，不是实际收入变化。");
+add(3,"calc","消费者购买 X、Y 两种商品，P_X=1 元，P_Y=0.5 元，预算 I=6 元。各数量的边际效用如下：\nQ：1，2，3，4，5，6，7，8\nMU_X：16，14，12，10，8，6，4，2\nMU_Y：11，10，9，8，7，6，5，4\n求效用最大化的购买组合，并验证均衡条件。",null,
+"均衡条件：P_X·X+P_Y·Y=I 且 MU_X/P_X=MU_Y/P_Y。\n满足预算的组合有 (2,8)、(3,6)、(4,4)、(5,2) 等。逐一检验边际效用之比：组合 (3,6)：MU_X=12，MU_X/P_X=12；MU_Y=6，MU_Y/P_Y=6/0.5=12，两者相等。\n故最优组合为 X=3，Y=6，支出 3×1+6×0.5=6 元，最后一元钱在两种商品上的边际效用均为12，效用最大。",
+"要点：同时满足预算约束与 MU/P 相等，两条件缺一不可。");
+add(3,"calc","消费者效用函数 U=XY，P_X=2，P_Y=4，收入 I=40。\n（1）求效用最大化组合与最大效用。\n（2）若某商品反需求函数 P=20−2Q，市场价格为8，求消费者剩余。",null,
+"（1）MU_X=Y，MU_Y=X，MRS_XY=Y/X。均衡 MRS=P_X/P_Y=2/4=0.5，得 Y=0.5X。代入预算 2X+4Y=40：2X+2X=40，X=10，Y=5，U_max=10×5=50。\n（2）P=8 时 Q=(20−8)/2=6。CS 为需求曲线下、价格线上三角形面积：CS=½×(20−8)×6=36。",
+"要点：MRS=价格比联立预算线；CS 用积分或三角形面积。");
+add(3,"qa","用边际效用递减规律解释“水与钻石的价值悖论”。",null,
+"水的总效用极大，但储量丰富、消费量大，最后一单位水的边际效用很低，消费者愿付价格低；钻石总效用不及水，但稀缺、消费量小，边际效用很高，愿付价格高。\n需求价格取决于最后一单位商品的边际效用（MU/P=λ），而非总效用。由此需求曲线向右下方倾斜：购买量增加→MU 递减→愿付价格递减。",
+"核心：价格由边际效用决定，不由总效用决定。");
+add(3,"qa","简述替代效应与收入效应的含义，并比较正常品、普通低档品、吉芬品价格下降时的总效应。",null,
+"替代效应：维持效用水平不变，仅相对价格变化引起的需求量变化，恒与价格反方向（价降量增）。收入效应：价格变化改变实际收入与效用水平引起的需求量变化。\n价格下降时：正常品两效应同为正，总效应为正，需求曲线右下倾斜；普通低档品替代为正、收入为负，替代>收入，总效应仍为正；吉芬品替代为正、收入为负且收入>替代，总效应为负（价降量减），需求曲线右上倾斜。",
+"答清两效应定义＋三类商品方向与大小比较。");
+add(3,"case","材料：1845年爱尔兰发生灾荒，土豆价格上升，穷人对土豆的需求量反而增加，被称为“吉芬难题”。土豆是穷人的主食，涨价后他们更买不起肉类，只能多买土豆充饥。\n问题：（1）土豆在此属于什么商品？（2）用替代效应与收入效应解释需求量不降反升。（3）吉芬品与低档品有何区别与联系？",null,
+"（1）土豆是吉芬商品——一种特殊低档品，需求量与价格同方向变动，违背一般需求定理表象。\n（2）土豆涨价的替代效应使需求量减少（转向其他食品）；但涨价使实际收入大幅下降，收入效应使作为低档主食的土豆需求量增加，且土豆支出占比大、替代品少，收入效应超过替代效应，总效应为正，需求量反而增加。\n（3）联系：吉芬品一定是低档品，当低档品收入效应大于替代效应时成为吉芬品。区别：低档品针对收入变化（收入增、需求减），吉芬品针对价格变化引起的需求量异常变化。低档与否也是相对的，因人因收入水平而异。",
+"要点：特殊低档品、两效应大小、概念区别与联系。");
+
+/* ================= 第四章 生产理论 ================= */
+add(4,"fill","名词解释：在技术水平不变、其他要素投入不变时，随着一种可变要素投入增加，其边际产量最终递减，称为____。",["边际效用递减规律","边际报酬递减规律","规模报酬递减","边际替代率递减规律"],1,"注意三个“递减”别混：效用（消费）、报酬（短期生产）、技术替代率（长期等产量线）。");
+add(4,"fill","名词解释：在技术不变条件下，生产同一最大产量的两种要素各种投入组合的轨迹，称为____。",["无差异曲线","等成本线","等产量曲线","扩展线"],2,"等产量曲线性质与无差异曲线类似，但代表的产量是客观可测的。");
+add(4,"fill","名词解释：产量不变时，增加一单位某要素所能替代的另一种要素数量，称为____。",["边际替代率","边际技术替代率","边际产量","边际成本"],1,"MRTS_LK=−ΔK/ΔL=MP_L/MP_K，且递减。");
+add(4,"fill","要素价格与技术不变时，不同产量下生产者最优要素组合点的轨迹，称为____。",["等产量曲线","预算线","扩展线","供给曲线"],2,"扩展线是等产量线与等成本线一系列切点的轨迹。");
+add(4,"single","短期与长期的划分标准是（　）。",["时间的长短（如一年）","能否调整全部生产要素投入","产量大小","是否盈利"],1,"短期至少一种要素固定，长期全部要素可调（含进出行业），与具体时长无关。");
+add(4,"single","当 MP_L > AP_L 时（　）。",["AP_L 下降","AP_L 上升","TP_L 下降","AP_L 达到最大"],1,"边际量大于平均量拉动平均量上升；MP=AP 时 AP 最大。");
+add(4,"single","总产量 TP 达到最大时（　）。",["AP=0","MP=0","MP 最大","AP 最大"],1,"MP 为 TP 斜率，MP 由正转负、等于0时 TP 最大。");
+add(4,"single","短期生产合理投入阶段是（　）。",["第Ⅰ阶段 MP>AP","第Ⅱ阶段 AP>MP>0","第Ⅲ阶段 MP<0","任意阶段均可"],1,"第Ⅱ阶段从 AP 最大到 MP 为零，理性厂商在此区间选择投入量。");
+add(4,"single","生产要素最优组合条件是（　）。",["MP_L=MP_K","MRTS_LK=w/r","w=r","等产量线与等成本线相交"],1,"相切时 MRTS=w/r，即 MP_L/w=MP_K/r，每元要素的边际产量相等。");
+add(4,"single","柯布—道格拉斯函数 Q=AL^0.6K^0.5 的规模报酬是（　）。",["递增","不变","递减","无法判断"],0,"α+β=1.1>1，要素同比例增加时产量增加比例更大，规模报酬递增。");
+add(4,"multi","边际报酬递减规律成立的条件包括（　）。",["生产技术水平不变","其他要素投入量不变","只增加一种可变要素","所有要素同比例增加"],[0,1,2],"所有要素同比例变化是规模报酬问题，不是边际报酬递减。");
+add(4,"multi","等产量曲线的性质有（　）。",["有无数条，各代表一个产量","任意两条不相交","向右下方倾斜","凸向原点"],[0,1,2,3],"凸向原点源于边际技术替代率递减。");
+add(4,"multi","规模报酬递增的原因包括（　）。",["生产专门化与分工","生产经营的不可分性","规模过大难以协调","要素比例失调"],[0,1],"后两项是规模报酬递减/内在不经济的原因。");
+add(4,"judge","只要边际产量为正，总产量就一直增加。",["正确","错误"],0,"MP=ΔTP/ΔL，MP>0 时 TP 上升，MP<0 时 TP 下降。");
+add(4,"judge","规模报酬递减就是边际报酬递减在长期的表现。",["正确","错误"],1,"两者不同：边际报酬递减是一种要素可变、其他固定；规模报酬是所有要素同比例变化。");
+add(4,"judge","固定投入比例生产函数的等产量曲线是直角形。",["正确","错误"],0,"里昂惕夫函数 Q=A·min{L/a,K/b}，要素不可替代，如出租车与司机。");
+add(4,"judge","厂商利润最大化是生产理论的出发点，降低成本是其生存准则之一。",["正确","错误"],0,"生产理论从实物技术关系考察投入产出，服务于利润最大化目标。");
+add(4,"calc","短期生产中劳动投入 L 与总产量 TP 关系如下：\nL：0，1，2，3，4，5，6\nTP：0，10，22，30，34，34，30\n（1）计算各单位劳动的 MP_L 与 L=2、3 时的 AP_L。\n（2）TP 何时最大？AP 何时最大（近似）？\n（3）合理投入阶段大致在什么范围？",null,
+"（1）MP 依次为：10，12，8，4，0，−4。AP_L：L=2 时 22/2=11；L=3 时 30/3=10（L=1 时为10，L=4 时为8.5）。\n（2）MP 在第5单位为0，TP 在 L=4~5 时最大，为34；AP 在 L=2 时最大（11），此时 MP 已开始小于 AP。\n（3）合理区为第Ⅱ阶段：AP 最大之后、MP 为零之前，即 L 大致在 2~5 之间（AP>MP>0）。第Ⅰ阶段增投劳动可提高两种要素效率，第Ⅲ阶段 MP<0 应减投。",
+"要点：MP=ΔTP，AP=TP/L；MP=0 对应 TP 最大，MP 与 AP 相交对应 AP 最大。");
+add(4,"calc","生产函数 Q=10L^0.5K^0.5，劳动价格 w=5，资本价格 r=20，厂商成本支出 C=200。\n（1）求最优要素组合与最大产量。\n（2）判断规模报酬类型。",null,
+"（1）MP_L=5(K/L)^0.5，MP_K=5(L/K)^0.5，MRTS_LK=MP_L/MP_K=K/L。最优条件 MRTS=w/r=5/20=1/4，得 K=L/4。代入成本 5L+20K=200：5L+5L=200，L=20，K=5。最大产量 Q=10×√(20×5)=10×10=100。\n（2）α+β=0.5+0.5=1，规模报酬不变：要素同增 λ 倍，产量同增 λ 倍。",
+"要点：MRTS=MP_L/MP_K=w/r 联立成本方程；α+β 判断规模报酬。");
+add(4,"qa","简述短期生产三个阶段的特征，并说明为什么理性厂商选择第Ⅱ阶段。",null,
+"第Ⅰ阶段：MP>AP>0，AP、TP 均上升。增投可变要素能同时提高可变与固定要素效率，说明可变要素相对太少，不应停留。\n第Ⅱ阶段：AP>MP>0，AP 下降但 TP 仍上升。\n第Ⅲ阶段：MP<0，TP 下降，增投使两种要素效率都降低，可变要素相对太多。\n理性厂商先排除Ⅰ、Ⅲ，在第Ⅱ阶段（AP 最大到 MP 为零之间）结合要素与产品价格决定具体投入量。",
+"答清三阶段 MP/AP 关系及排除Ⅰ、Ⅲ的效率理由。");
+add(4,"qa","什么是规模报酬？三种类型如何判断？与规模经济有何联系？",null,
+"规模报酬：其他条件不变，企业内部各种要素按相同比例同方向变化所引起的产量变化。f(λL,λK)>λf(L,K) 为递增，= 为不变，< 为递减；柯布—道格拉斯函数看 α+β 与1的比较。\n联系：规模报酬递增往往带来规模经济（长期平均成本下降），递减带来规模不经济（LAC 上升）；企业规模一般经历递增→不变→递减，不可盲目扩张，要看能否取得规模经济。",
+"定义＋判断式＋与 LAC/规模经济的联系。");
+add(4,"case","材料：某制造企业起初扩大规模后，分工细化、设备利用率提高，单位成本明显下降；继续盲目扩张后，管理层级增多、信息传递迟缓、部门协调困难，单位成本不降反升。\n问题：（1）两个阶段分别对应什么经济现象？（2）用生产/成本理论解释原因。（3）对企业规模决策有何启示？",null,
+"（1）先是规模报酬递增、规模经济（内在经济）；后是规模报酬递减、规模不经济（内在不经济），对应 LAC 先降后升的 U 形。\n（2）扩张初期专业分工、不可分性、技术与副产品充分利用、采购融资优势使效益提高；规模过大后组织复杂、信息交流范围与层次增多、工艺相互依赖增强、分工过细使工作单调效率下降。\n（3）企业绩效不能以规模大小论，中小企业是否扩张要看能否取得规模经济；适度规模处 LAC 最低，应在扩展线上选择最优要素组合，不可盲目扩张。",
+"要点：内在经济/不经济、LAC 的 U 形、适度规模。");
+
+/* ================= 第五章 成本理论 ================= */
+add(5,"fill","名词解释：厂商在市场购买生产要素的实际货币支出、反映在账面上的成本，称为____。",["隐性成本","显性成本","机会成本","正常利润"],1,"显性成本又称会计成本；隐性成本是自有要素的机会成本，不体现在账面。");
+add(5,"fill","名词解释：厂商对投入的自有要素应得报酬的支付，它是隐性成本的一部分，称为____。",["经济利润","会计利润","正常利润","超额利润"],2,"经济利润中不包含正常利润；长期均衡经济利润为零但正常利润已获补偿。");
+add(5,"fill","增加一单位产量所增加的成本称为____，它等于 ΔTC/ΔQ，也等于 ΔTVC/ΔQ。",["平均成本","边际成本","固定成本","总成本"],1,"不变成本不随产量变化，故 MC 与 TFC 无关。");
+add(5,"fill","长期平均成本曲线是无数条短期平均成本曲线的____。",["交点轨迹","包络线","平均线","切线"],1,"每一产量上 LAC 与一条最优规模的 SAC 相切，该点为最低平均成本。");
+add(5,"single","会计利润与经济利润的关系是（　）。",["会计利润 < 经济利润","会计利润 > 经济利润","两者相等","无法比较"],1,"会计利润未扣隐性成本，差额即隐性成本（含正常利润）。");
+add(5,"single","下列属于隐性成本的是（　）。",["支付工人工资","购买原材料支出","使用自有资金放弃的利息","贷款利息支出"],2,"自有要素的机会成本为隐性成本；市场购买的实际支出为显性成本。");
+add(5,"single","边际成本曲线 MC 穿过（　）。",["AFC 最低点","AVC 与 AC 的最低点","TC 最低点","AFC 最高点"],1,"边际量与平均量关系：MC<平均量时平均量降，MC>平均量时平均量升，交点为最低点。");
+add(5,"single","短期平均成本 SAC 呈 U 形的原因是（　）。",["规模经济与不经济","边际报酬递减规律","外在经济","要素价格变化"],1,"SAC 的 U 形源于边际报酬递减；LAC 的 U 形源于规模经济/不经济。");
+add(5,"single","平均固定成本 AFC 随产量增加（　）。",["先降后升","一直下降","一直上升","保持不变"],1,"AFC=TFC/Q，固定成本分摊到更多产量上，呈双曲线下降。");
+add(5,"single","当 MP_L 达到最大时（　）。",["MC 最大","MC 最小","AVC 最小","AC 最小"],1,"MC=w/MP_L，两者反方向变动，MP 最大对应 MC 最小。");
+add(5,"multi","下列属于短期不变成本的有（　）。",["厂房租金","设备折旧","原材料费用","管理人员薪金"],[0,1,3],"原材料随产量变化属可变成本；地租、利息、折旧等为不变成本。");
+add(5,"multi","关于长期成本，正确的有（　）。",["LTC 是 STC 的包络线","LMC 是 SMC 的包络线","LMC 与 LAC 交于 LAC 最低点","长期一切成本可变"],[0,2,3],"LMC 呈 U 形但不是 SMC 的包络线，这是常考陷阱。");
+add(5,"multi","规模经济产生的原因包括（　）。",["专业分工","充分发挥技术与副产品利用","营销研发支出分摊","组织层级增多"],[0,1,2],"组织复杂、层级增多是规模不经济的原因。");
+add(5,"judge","经济利润为零意味着厂商亏损、应当退出行业。",["正确","错误"],1,"经济利润为零时正常利润已包含在成本中获补偿，资源配置合理，无退出激励。");
+add(5,"judge","不变成本和可变成本的划分只存在于短期。",["正确","错误"],0,"长期厂商能调整全部要素，一切成本都是可变的。");
+add(5,"judge","LAC 下降段相切于 SAC 最低点的左边，上升段相切于右边。",["正确","错误"],0,"仅在 LAC 最低点，LAC 与 SAC 的最低点重合。");
+add(5,"judge","自有房屋租金上涨时，若厂商使用自有办公室，会计利润不变但经济利润减少。",["正确","错误"],0,"显性成本不变，隐性成本（机会成本）增加，经济利润减少——课件经典例题。");
+add(5,"calc","企业短期总成本函数 TC(Q)=Q³−5Q²+15Q+66。\n（1）指出不变成本与可变成本。\n（2）写出 TVC、AC、AVC、AFC、MC 函数。\n（3）AVC 最小时的产量与 AVC 值？此时 MC 为多少？",null,
+"（1）TFC=66（与产量无关的常数项）；TVC=Q³−5Q²+15Q。\n（2）AC=TC/Q=Q²−5Q+15+66/Q；AVC=TVC/Q=Q²−5Q+15；AFC=66/Q；MC=dTC/dQ=3Q²−10Q+15。\n（3）AVC 求导 2Q−5=0，Q=2.5 时 AVC 最小，AVC_min=6.25−12.5+15=8.75。此时 MC=3×6.25−25+15=8.75，MC 恰穿过 AVC 最低点，验证边际—平均关系。",
+"要点：常数项为 TFC；各成本定义；MC 穿过 AVC 最低点。");
+add(5,"calc","农民讲授口琴课每小时可赚20元。某天他花10小时种了价值100元的种子，收获价值200元的农作物。\n求：显性成本、隐性成本、总机会成本、会计利润、经济利润。这天种地明智吗？",null,
+"显性成本=种子100元。隐性成本=放弃的口琴课收入 10×20=200元。总机会成本=100+200=300元。\n会计利润=200−100=100元。经济利润=200−300=−100元。\n经济利润为负，说明资源（他的时间）配置不合理，这天讲口琴课更明智。会计上“赚钱”不等于经济学上划算。",
+"要点：隐性成本计入时间机会成本；以经济利润正负判断配置合理性。");
+add(5,"qa","区分显性成本与隐性成本、经济利润与正常利润，并说明其决策意义。",null,
+"显性成本：市场购买要素的实际货币支出，记在账面（会计成本）。隐性成本：使用自有要素的机会成本，如自有资金利息、自有土地租金、自己劳动报酬，不记账面。经济成本=显性+隐性。\n经济利润=总收益−经济成本；正常利润是自有要素应得报酬，属隐性成本一部分，不包含在经济利润中。\n决策意义：只有经济利润≥0 资源配置才合理；会计利润为正而经济利润为负时，应把资源转到收益更高的用途（如课件“下海”例：会计利润6万、经济利润−2万）。",
+"定义＋构成关系＋以经济利润判断去留。");
+add(5,"qa","为什么 MC、AVC、AC 曲线都呈 U 形？SAC 与 LAC 的 U 形原因有何不同？",null,
+"短期：边际报酬先递增后递减，MC=w/MP_L 先降后升呈 U 形；U 形 MC 决定 AVC、AC 先降后升，且 MC 穿过两者最低点。故 SAC 的 U 形源于边际报酬递减规律（固定要素不变）。\n长期：一切要素可变，边际报酬递减不适用；LAC 先降后升源于规模经济（扩张初期分工、不可分性等使效益提高）与规模不经济（规模过大组织协调困难使效益下降）。",
+"短期归因边际报酬递减，长期归因规模经济/不经济。");
+add(5,"case","材料：小王夫妇辞职用自有资金20万元办服装厂。一年后会计报表：销售收入100万，总成本94万，利润6万。经济学家重算：加上夫妇应得工资6万、自有资金利息2万，总成本102万，利润−2万。\n问题：（1）两种算法差在哪里？（2）“下海”明智吗？（3）若第二年收入增至105万（其他不变），结论如何？",null,
+"（1）会计只算显性成本94万；经济学家另计隐性成本：夫妇劳动的机会成本6万、自有资金利息2万，经济成本102万。会计利润6万，经济利润−2万。\n（2）经济利润为负，说明两人时间与资金用在原工作/投资上收益更高，从机会成本看“下海”不明智（至少当年如此）；但若考虑创业学习、未来增长等长期收益需另行评估。\n（3）收入105万时经济利润=105−102=3万>0，超过正常利润，资源配置合理，继续经营明智。",
+"要点：显/隐成本、经济利润符号判断、正常利润已含在成本中。");
+
+/* ================= 第六章 完全竞争 ================= */
+add(6,"fill","名词解释：完全竞争厂商是市场价格的接受者，其面临的需求曲线是一条____。",["向右下方倾斜的曲线","水平线","向右上方倾斜的曲线","垂直线"],1,"既定价格下厂商需求量无穷大，变动销量无法影响市场价格；市场需求曲线仍右下倾斜。");
+add(6,"fill","厂商利润最大化的均衡条件是____（边际收益等于边际成本）。",["MR=MC","AR=AC","P=AVC","TR=TC"],0,"MR>MC 增产增利，MR<MC 减产减损，MR=MC 时利润最大或亏损最小。");
+add(6,"fill","短期中 P=AVC 最低点的均衡点称为____，厂商生产与不生产结果相同。",["收支相抵点","停止营业点（关闭点）","利润最大点","长期均衡点"],1,"P<AVC 应停产；AVC<P<SAC 亏损但应继续生产；P=SAC 为收支相抵点。");
+add(6,"fill","厂商实际接受总支付与愿意接受最小总支付之间的差额，称为____。",["消费者剩余","生产者剩余","经济利润","正常利润"],1,"短期生产者剩余=TR−TVC，与消费者剩余一起用于福利与效率分析。");
+add(6,"single","完全竞争市场的条件不包括（　）。",["大量买者和卖者","产品同质","信息完全","厂商可自由定价"],3,"完全竞争厂商是价格接受者，对价格没有控制力。");
+add(6,"single","完全竞争厂商有（　）。",["AR>MR>P","d=AR=MR=P","MR>P","AR 曲线向右下方倾斜"],1,"平均收益、边际收益与需求曲线三线重叠为水平线，TR 为过原点直线。");
+add(6,"single","短期中厂商亏损但仍应继续生产的条件是（　）。",["P<SAC","AVC<P<SAC","P<AVC","P=AVC"],1,"收益补完可变成本后还能弥补部分不变成本，亏损小于停产时的固定成本。");
+add(6,"single","完全竞争厂商短期供给曲线是（　）。",["SMC 曲线全部","SMC 曲线上大于等于 AVC 最低点的部分","SAC 曲线最低点以上部分","AVC 曲线"],1,"每一价格下供给量都是利润最大/亏损最小的最优产量。");
+add(6,"single","完全竞争长期均衡时（　）。",["厂商获得超额利润","经济利润为零","价格高于 LAC","仍有厂商不断进入"],1,"MR=LMC=LAC=SMC=SAC，P=LAC 最低点，无进出激励。");
+add(6,"single","MR=MC 时厂商（　）。",["一定获得利润","一定亏损","利润最大或亏损最小，处境最好","收支相抵"],2,"MR=MC 只保证既定状态下处境最好，不保证一定盈利。");
+add(6,"multi","市场结构划分的依据包括（　）。",["厂商数目","产品差别程度","对价格的控制程度","进出行业的难易程度"],[0,1,2,3],"四种结构：完全竞争、垄断竞争、寡头、垄断，价格控制力依次增强。");
+add(6,"multi","完全竞争长期调整包括（　）。",["厂商选择最优生产规模","厂商进入或退出行业","政府制定价格","产品差异化竞争"],[0,1],"P>LAC 吸引进入、P<LAC 导致退出，直至 P=LAC 利润消失。");
+add(6,"multi","关于生产者剩余，正确的有（　）。",["是实际接受与愿接受最小总支付之差","短期等于 TR−TVC","与消费者剩余同为福利分析工具","等于经济利润"],[0,1,2],"生产者剩余未扣除固定成本，不等于利润。");
+add(6,"judge","完全竞争市场的需求曲线和单个厂商的需求曲线形状相同。",["正确","错误"],1,"市场需求右下倾斜；单个厂商需求为水平线。");
+add(6,"judge","长期均衡利润为零，意味着厂商连正常利润也没有得到。",["正确","错误"],1,"零的是经济利润，正常利润已作为成本得到补偿。");
+add(6,"judge","行业短期供给曲线是各厂商短期供给曲线的水平加总。",["正确","错误"],0,"每一价格下把各厂商供给量相加，行业供给曲线向右上方倾斜。");
+add(6,"judge","利润最大化条件 MR=MC 只适用于完全竞争市场。",["正确","错误"],1,"MR=MC 适用于一切市场结构及长短期均衡。");
+add(6,"calc","完全竞争厂商短期总成本 STC=Q²+4Q+36，市场价格既定。\n（1）P=20 时最优产量与利润？\n（2）P=12 时最优产量、利润，是否应继续生产？\n（3）停止营业价格是多少？",null,
+"SMC=2Q+4，SAC=Q+4+36/Q，AVC=Q+4。利润最大化 P=SMC。\n（1）20=2Q+4，Q=8。TR=160，STC=64+32+36=132，利润=28。\n（2）12=2Q+4，Q=4。TR=48，STC=16+16+36=68，亏损20。此时 AVC=8<P=12<SAC=17，收益补完可变成本后还能弥补部分固定成本（亏损20<固定成本36），应继续生产。\n（3）AVC=Q+4 随 Q 增大而上升，最低点在 Q→0 处 AVC→4，故 P<4 时停产，停止营业价格为4。",
+"要点：P=MR=SMC 定产量；用 P 与 AVC/SAC 比较判断去留。");
+add(6,"calc","完全竞争行业中每家厂商长期平均成本 LAC=(Q−10)²+20，市场需求 Q_d=1000−20P。\n（1）长期均衡价格与每家厂商产量？\n（2）行业长期均衡时有多少家厂商？\n（3）若短期价格涨到30，行业会发生什么调整？",null,
+"（1）长期均衡 P=LAC 最低点。LAC 在 Q=10 时最小，LAC_min=20，故 P=20，每家厂商产量 Q=10（此时 MR=LMC=LAC，经济利润为零）。\n（2）P=20 时市场需求量=1000−400=600，厂商数=600/10=60 家。\n（3）P=30>LAC，厂商获经济利润，原有厂商扩大规模、新厂商进入，行业供给增加，价格逐步回落至20，利润消失，恢复长期均衡（厂商数相应增加）。",
+"要点：长期 P=LAC 最低点；厂商数=市场量/单厂量；进出调整机制。");
+add(6,"qa","简述完全竞争厂商短期均衡的五种情形及厂商决策。",null,
+"按 MR=MC（P=SMC）定产量，比较 P 与 SAC、AVC：\n①P>SAC：获经济利润，继续生产。\n②P=SAC（SAC 最低点）：收支相抵，利润为零。\n③AVC<P<SAC：亏损但继续生产，收益补完可变成本并弥补部分不变成本。\n④P=AVC（AVC 最低点）：停止营业点，生产与否结果相同。\n⑤P<AVC：停产，只损失不变成本。\n短期供给曲线即 SMC 在 AVC 最低点以上的部分。",
+"五情形按 P 相对 SAC/AVC 位置排列，决策与理由齐全。");
+add(6,"qa","为什么说完全竞争长期均衡实现了资源最有效配置？",null,
+"长期均衡 MR=LMC=LAC=SMC=SAC，P 等于 LAC 最低点：\n①厂商以最低成本生产，生产效率最高；②消费者以最低价格购买，效用最大；③经济利润为零但正常利润获补偿，无厂商进出，行业规模适度；④P=MC，价格等于边际成本，社会为多生产一单位付出的成本恰等于消费者评价。\n此时厂商处境最好、消费者效用最大，社会福利无法再改进。当然现实中品牌、信息成本等使完全竞争只是理想模型与分析出发点。",
+"答：成本最低、价格最低、P=MC、福利无法改进＋模型局限。");
+add(6,"case","材料：某农产品市场接近完全竞争：农户众多、产品同质、进出自由。今年价格大跌，某农户按 MR=MC 生产仍亏损，家人劝他立即停产，他却坚持继续生产；邻村农户则因价格低于平均可变成本停产外出务工。\n问题：（1）两人决策谁对？用短期均衡理论分析。（2）若低价长期持续，行业将如何调整？（3）最终长期均衡状态如何？",null,
+"（1）都要看价格与 AVC 的关系：该农户若 AVC<P<SAC，亏损但收益能补完可变成本并弥补部分不变成本，继续生产亏损小于停产，他是对的；邻村 P<AVC，生产连可变成本都补不回，停产是对的。判断标准是 AVC 而非是否亏损。\n（2）长期低价使 P<LAC，厂商缩减规模、退出行业，行业供给减少，价格回升，亏损逐步消失。\n（3）直至 P=LAC 最低点，MR=LMC=LAC=SMC=SAC，经济利润为零（正常利润已补偿），无进出，成本最低、价格最低，资源配置最有效率。",
+"要点：停产标准看 AVC；长期进出调整；长期均衡条件。");
+
+/* 名词速记表 */
+var TERMS=[
+["稀缺性","相对无穷欲望，经济物品/资源总是不足",1],["机会成本","放弃的最高价值替代选择",1],
+["理性人假设","约束下追求效用/利润最大化",1],["实证/规范经济学","回答“是什么”／“应该是什么”",1],
+["比较优势","生产某物品机会成本更低",1],["生产可能性曲线","既定资源技术下两种产品最大组合",1],
+["需求/供给","愿意而且能够购买/出售的数量关系",2],["均衡价格","供求量相等、供求价格一致的价格",2],
+["需求价格弹性","E_d=−(ΔQ/ΔP)(P/Q)，反应程度",2],["恩格尔系数","食物支出/总支出，收入↑则↓",2],
+["最高/最低限价","限价致短缺／支持价格致过剩",2],["谷贱伤农","需求缺乏弹性，丰收价格大跌减收",2],
+["边际效用","增一单位消费的效用增量，递减",3],["消费者剩余","愿付最高总价−实际支付总价",3],
+["无差异曲线","同等满足的两种商品组合轨迹",3],["边际替代率","MRS=MU_X/MU_Y，递减",3],
+["预算线","收入价格既定下可购组合，斜率−P_X/P_Y",3],["替代/收入效应","总效应=替代效应+收入效应",3],
+["吉芬商品","收入效应>替代效应的特殊低档品",3],
+["边际报酬递减","一种要素增至一定程度后 MP 递减",4],["等产量曲线","生产同一最大产量的要素组合轨迹",4],
+["边际技术替代率","MRTS=MP_L/MP_K，递减",4],["等成本线","既定成本可购要素组合，斜率−w/r",4],
+["扩展线","各产量下最优要素组合点轨迹",4],["规模报酬","所有要素同比例变化引起的产量变化",4],
+["显性/隐性成本","账面实际支出／自有要素机会成本",5],["正常利润","自有要素应得报酬，属隐性成本",5],
+["经济利润","收益−(显性+隐性成本)",5],["边际成本","MC=ΔTC/ΔQ=w/MP_L",5],
+["包络线","LTC/LAC 是 STC/SAC 的包络线",5],["规模经济","扩规模使 LAC 下降（内在经济）",5],
+["价格接受者","完全竞争厂商无法影响市场价格",6],["d=AR=MR=P","完全竞争厂商三线重叠水平线",6],
+["停止营业点","P=AVC 最低点，生产与否相同",6],["生产者剩余","实收总支付−愿收最小总支付=TR−TVC",6],
+["长期均衡","MR=LMC=LAC=SMC=SAC，经济利润0",6]
+];
+
+/* ================= 状态与逻辑 ================= */
+var $=function(s){return document.querySelector(s)};
+var state={ch:0,type:"all",mode:"practice",examDone:false,onlyUnanswered:false,wrongOnly:false,
+  list:[],idx:0,answers:{},starred:{},startAt:Date.now(),timerId:null};
+var papers={}; /* id -> {draft:[strokes],answer:[strokes],tab:'draft'|'answer',text:'',showText:false} */
+var pen={tool:"pen",color:"#1c2b4a",width:2.6,penOnly:true};
+function isObjective(q){return q.type==="fill"||q.type==="single"||q.type==="multi"||q.type==="judge"}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function ansOf(q){return state.answers[q.id]||null}
+function isWrong(q){var a=ansOf(q);if(!a)return false;
+  if(isObjective(q))return a.correct===false;
+  return a.self==="review";}
+function wrongList(){return Q.filter(isWrong)}
+
+function buildList(keepId){
+  var arr=Q.filter(function(q){
+    if(state.wrongOnly&&!isWrong(q))return false;
+    if(state.ch&&q.ch!==state.ch)return false;
+    if(state.type!=="all"&&q.type!==state.type)return false;
+    if(state.onlyUnanswered&&ansOf(q)&&ansOf(q).done)return false;
+    return true;
+  });
+  state.list=arr;
+  state.idx=0;
+  if(keepId){for(var i=0;i<arr.length;i++)if(arr[i].id===keepId){state.idx=i;break}}
+}
+function shuffleList(){
+  for(var i=state.list.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));
+    var t=state.list[i];state.list[i]=state.list[j];state.list[j]=t;}
+  state.idx=0;
+}
+
+/* ---------- 顶部统计 ---------- */
+function renderStats(){
+  var done=0,right=0,objDone=0,mastered=0;
+  Q.forEach(function(q){var a=ansOf(q);if(!a||!a.done)return;done++;
+    if(isObjective(q)){objDone++;if(a.correct)right++;}
+    else if(a.self==="mastered")mastered++;});
+  var rate=objDone?Math.round(right/objDone*100)+"%":"—";
+  $("#stats").innerHTML="<span>已答 <b>"+done+"/"+Q.length+"</b></span>"+
+    "<span>客观正确率 <b>"+rate+"</b></span><span>主观已掌握 <b>"+mastered+"</b></span>";
+  var w=wrongList().length, wc=$("#wrong-count");
+  wc.textContent=w; wc.classList.toggle("hidden",w===0);
+}
+
+/* ---------- 筛选器 ---------- */
+function chip(label,on,fn){var b=document.createElement("button");b.className="chip"+(on?" on":"");
+  b.textContent=label;b.onclick=fn;return b;}
+function renderFilters(){
+  var cf=$("#ch-filters");cf.innerHTML='<span class="lab">章节</span>';
+  cf.appendChild(chip("全部六章",state.ch===0&&!state.wrongOnly,function(){state.ch=0;state.wrongOnly=false;refresh();}));
+  for(var c=1;c<=6;c++)(function(c){
+    cf.appendChild(chip("第"+c+"章 "+CHAPTERS[c],state.ch===c&&!state.wrongOnly,
+      function(){state.ch=c;state.wrongOnly=false;refresh();}));
+  })(c);
+  var tf=$("#type-filters");tf.innerHTML='<span class="lab">题型</span>';
+  tf.appendChild(chip("全部题型",state.type==="all",function(){state.type="all";refresh();}));
+  Object.keys(TYPES).forEach(function(t){
+    tf.appendChild(chip(TYPES[t],state.type===t,function(){state.type=t;refresh();}));
+  });
+  $("#btn-unanswered").textContent=state.onlyUnanswered?"✓ 只看未答":"只看未答";
+  $("#btn-submit-exam").classList.toggle("hidden",state.mode!=="exam"||state.examDone);
+}
+function refresh(keepId){renderFilters();buildList(keepId);renderQuestion();renderStats();}
+
+/* ---------- 题目渲染 ---------- */
+function stemHtml(q){
+  var s=esc(q.q);
+  if(q.type==="fill"){
+    var a=ansOf(q),filled="____";
+    if(a&&a.done&&a.selected!=null)filled=esc(q.opts[a.selected]);
+    s=s.replace("____",'<span class="blank">'+filled+"</span>");
+  }
+  return s;
+}
+function correctText(q){
+  if(q.type==="multi")return q.ans.map(function(i){return "ABCD"[i]+". "+q.opts[i]}).join("；");
+  if(q.type==="judge"||q.type==="single"||q.type==="fill")
+    return (q.type==="fill"?"":"ABCD"[q.ans]+". ")+q.opts[q.ans];
+  return "";
+}
+function renderQuestion(){
+  var card=$("#qcard");
+  if(!state.list.length){
+    card.innerHTML='<div class="empty">当前筛选下没有题目。<br>换个章节/题型，或关闭“只看未答”。</div>';
+    renderNav();return;
+  }
+  if(state.idx>=state.list.length)state.idx=state.list.length-1;
+  var q=state.list[state.idx],a=ansOf(q);
+  var reveal=isObjective(q)?(a&&a.done&&(state.mode==="practice"||state.examDone))
+                            :(a&&a.revealed);
+  var html="";
+  html+='<div class="qmeta"><span class="tag">第'+q.ch+"章 · "+CHAPTERS[q.ch]+'</span>'+
+    '<span class="tag type">'+TYPES[q.type]+"</span>"+
+    "<span>第 "+(state.idx+1)+" / "+state.list.length+" 题</span>"+
+    (state.wrongOnly?'<span class="tag" style="background:var(--red-soft);color:var(--red)">错题重练</span>':"")+
+    '<span class="sp"></span><button class="star'+(state.starred[q.id]?" on":"")+
+    '" id="btn-star" aria-label="收藏本题">'+(state.starred[q.id]?"★":"☆")+"</button></div>";
+  html+='<div class="progress"><i style="width:'+Math.round((state.idx+1)/state.list.length*100)+'%"></i></div>';
+
+  if(q.type==="case"){
+    var parts=q.q.split("\n问题：");
+    html+='<div class="material"><b class="t">材料</b>'+esc(parts[0].replace(/^材料：/,""))+"</div>";
+    html+='<div class="stem"><b>问题：</b>'+esc(parts[1]||"")+"</div>";
+  }else{
+    html+='<div class="stem">'+stemHtml(q)+"</div>";
+  }
+
+  if(isObjective(q)){
+    html+='<div class="opts" role="group" aria-label="选项">';
+    q.opts.forEach(function(o,i){
+      var cls="opt",mark="";
+      var selected=a&&a.selected!=null&&(q.type==="multi"?a.selected.indexOf(i)>=0:a.selected===i);
+      if(selected)cls+=" sel";
+      if(reveal){
+        var isRight=q.type==="multi"?q.ans.indexOf(i)>=0:q.ans===i;
+        if(isRight){cls+=" right";mark='<span class="mark" style="color:var(--green)">✓</span>';}
+        else if(selected){cls+=" wrong";mark='<span class="mark" style="color:var(--red)">✗</span>';}
+      }
+      html+='<button class="'+cls+'" data-opt="'+i+'"><span class="k">'+"ABCD"[i]+"</span><span>"+esc(o)+"</span>"+mark+"</button>";
+    });
+    html+="</div>";
+    if(q.type==="multi"&&!reveal)
+      html+='<div class="qnav"><button class="btn primary" id="btn-submit-multi">提交答案</button>'+
+        '<span class="kbd">多选：选齐后点提交，漏选错选均判错</span></div>';
+    if(reveal&&a){
+      html+='<div class="feedback '+(a.correct?"ok":"no")+'"><div class="hd">'+
+        (a.correct?"✓ 回答正确":"✗ 回答错误")+"　正确答案："+esc(correctText(q))+"</div>"+
+        "<div><b>解析：</b>"+esc(q.exp)+"</div></div>";
+    }else if(state.mode==="exam"&&a&&a.done){
+      html+='<div class="feedback info">已作答，交卷后统一判分看解析。</div>';
+    }
+  }else{
+    html+=paperHtml(q);
+    if(reveal){
+      html+='<div class="feedback info"><div class="hd">标准答案 / 参考答案</div>'+
+        '<div class="ans">'+esc(q.ans)+"</div>"+
+        "<div style='margin-top:8px'><b>评分要点：</b>"+esc(q.exp.replace(/^(评分要点|要点|核心|定义)：/,""))+"</div></div>";
+      html+='<div class="selfrow"><span class="lab">对照后自评：</span>'+
+        '<button class="btn" id="btn-mastered" style="'+(a&&a.self==="mastered"?"background:var(--green-soft);border-color:var(--green);color:var(--green)":"")+'">✓ 掌握了</button>'+
+        '<button class="btn" id="btn-review" style="'+(a&&a.self==="review"?"background:var(--red-soft);border-color:var(--red);color:var(--red)":"")+'">↺ 还需复习（进错题本）</button></div>';
+    }
+  }
+
+  html+='<div class="qnav"><button class="btn" id="btn-prev" '+(state.idx===0?"disabled":"")+'>← 上一题</button>';
+  if(!isObjective(q)&&!reveal)
+    html+='<button class="btn primary" id="btn-reveal">写完了，看标准答案</button>';
+  html+='<span class="sp"></span>'+
+    '<button class="btn" id="btn-next" '+(state.idx>=state.list.length-1?"disabled":"")+'>下一题 →</button></div>';
+  card.innerHTML=html;
+
+  $("#btn-star").onclick=function(){state.starred[q.id]=!state.starred[q.id];renderQuestion();};
+  var prev=$("#btn-prev"),next=$("#btn-next");
+  if(prev)prev.onclick=function(){if(state.idx>0){state.idx--;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}};
+  if(next)next.onclick=function(){if(state.idx<state.list.length-1){state.idx++;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}};
+  if(isObjective(q)){
+    card.querySelectorAll("[data-opt]").forEach(function(b){
+      b.onclick=function(){chooseOption(q,parseInt(b.dataset.opt,10));};
+    });
+    var sm=$("#btn-submit-multi");if(sm)sm.onclick=function(){submitMulti(q);};
+  }else{
+    initPaper(q);
+    var rv=$("#btn-reveal");if(rv)rv.onclick=function(){
+      var cur=state.answers[q.id]||{};cur.revealed=true;cur.done=true;state.answers[q.id]=cur;
+      renderQuestion();renderStats();};
+    var bm=$("#btn-mastered"),br=$("#btn-review");
+    if(bm)bm.onclick=function(){selfRate(q,"mastered");};
+    if(br)br.onclick=function(){selfRate(q,"review");};
+  }
+  renderNav();
+}
+function selfRate(q,v){
+  var cur=state.answers[q.id]||{};cur.self=v;cur.done=true;cur.revealed=true;
+  state.answers[q.id]=cur;renderQuestion();renderStats();renderWrong();
+}
+function chooseOption(q,i){
+  var a=state.answers[q.id]||{};
+  if(q.type==="multi"){
+    if(a.done&&(state.mode==="practice"||state.examDone))return;
+    var sel=a.selected?a.selected.slice():[];
+    var p=sel.indexOf(i);if(p>=0)sel.splice(p,1);else sel.push(i);
+    a.selected=sel;state.answers[q.id]=a;renderQuestion();return;
+  }
+  a.selected=i;a.done=true;a.correct=(i===q.ans);
+  state.answers[q.id]=a;renderQuestion();renderStats();renderWrong();
+}
+function submitMulti(q){
+  var a=state.answers[q.id]||{};var sel=(a.selected||[]).slice().sort();
+  if(!sel.length)return;
+  var right=q.ans.slice().sort();
+  a.done=true;a.correct=sel.length===right.length&&sel.every(function(v,k){return v===right[k]});
+  state.answers[q.id]=a;renderQuestion();renderStats();renderWrong();
+}
+function renderNav(){
+  var g=$("#navgrid");g.innerHTML="";
+  $("#nav-count").textContent="（"+state.list.length+" 题）";
+  state.list.forEach(function(q,i){
+    var b=document.createElement("button");b.textContent=i+1;
+    var a=ansOf(q),cls="";
+    if(i===state.idx)cls+=" cur";
+    if(a&&a.done){
+      if(isObjective(q)){
+        if(state.mode==="exam"&&!state.examDone)cls+=" done";
+        else cls+=a.correct?" ok":" no";
+      }else if(a.self==="mastered")cls+=" ok";
+      else if(a.self==="review")cls+=" no";
+      else cls+=" done";
+    }
+    b.className=cls;b.title=TYPES[q.type]+" · 第"+q.ch+"章";
+    b.onclick=function(){state.idx=i;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});};
+    g.appendChild(b);
+  });
+}
+
+/* ---------- 草稿纸 / 答题纸（电容笔手写） ---------- */
+function paperOf(q){
+  if(!papers[q.id])papers[q.id]={draft:[],answer:[],tab:"answer",text:"",showText:false,big:false};
+  return papers[q.id];
+}
+function paperHtml(q){
+  var p=paperOf(q);
+  var h='<div class="paperwrap"><div class="paperbar">';
+  h+='<span class="grp"><button class="tool'+(p.tab==="draft"?" on":"")+'" data-paper="draft">草稿纸</button>'+
+     '<button class="tool'+(p.tab==="answer"?" on":"")+'" data-paper="answer">答题纸</button>'+
+     '<button class="tool'+(p.showText?" on":"")+'" id="tool-text">打字作答</button></span>';
+  if(!p.showText){
+    h+='<span class="grp"><button class="tool'+(pen.tool==="pen"?" on":"")+'" id="tool-pen">✎ 笔</button>'+
+       '<button class="tool'+(pen.tool==="eraser"?" on":"")+'" id="tool-eraser">橡皮</button></span>';
+    h+='<span class="grp">'+["#1c2b4a","#cf3524","#1e50c8"].map(function(c){
+      return '<button class="swatch'+(pen.color===c?" on":"")+'" data-color="'+c+
+        '" style="background:'+c+'" aria-label="墨水颜色"></button>';}).join("")+"</span>";
+    h+='<span class="grp">'+[[1.6,"细"],[2.6,"中"],[4.2,"粗"]].map(function(w){
+      return '<button class="tool'+(pen.width===w[0]?" on":"")+'" data-width="'+w[0]+'">'+w[1]+"</button>";}).join("")+"</span>";
+    h+='<span class="grp"><button class="tool" id="tool-undo">↩ 撤销</button>'+
+       '<button class="tool" id="tool-clear">清空本页</button>'+
+       '<button class="tool'+(p.big?" on":"")+'" id="tool-big">'+(p.big?"收起":"放大书写")+"</button></span>";
+    h+='<span class="grp"><button class="tool'+(pen.penOnly?" on":"")+'" id="tool-penonly" title="开启后手指滑动页面、电容笔书写，防误触">'+
+       (pen.penOnly?"✓ 仅电容笔（防误触）":"手指也可书写")+"</button></span>";
+  }
+  h+="</div>";
+  if(p.showText){
+    h+='<textarea class="answer" id="text-answer" placeholder="在此打字作答…">'+esc(p.text)+"</textarea>";
+  }else{
+    h+='<div class="paper '+(p.tab==="draft"?"grid":"lines")+(p.big?" big":"")+(pen.penOnly?"":" finger")+
+       '" id="paper-box"><canvas id="paper-canvas"></canvas></div>';
+    h+='<div class="papernote">'+(p.tab==="draft"
+      ?"草稿纸：演算、画图用，方格底纹。切到“答题纸”写正式作答，两页互不影响、切题不丢失（本次打开期间）。"
+      :"答题纸：横线底纹，按考试答题格式书写。支持 Apple Pencil 等电容笔压感；开启“仅电容笔”时手掌/手指不会误画、手指可滑动页面。")+"</div>";
+  }
+  h+="</div>";
+  return h;
+}
+function drawStrokes(canvas,strokes){
+  var dpr=window.devicePixelRatio||1;
+  var w=canvas.clientWidth,h=canvas.clientHeight;
+  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  }
+  var ctx=canvas.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  ctx.lineCap="round";ctx.lineJoin="round";
+  strokes.forEach(function(s){
+    ctx.globalCompositeOperation=s.tool==="eraser"?"destination-out":"source-over";
+    ctx.strokeStyle=s.color;ctx.fillStyle=s.color;
+    if(s.pts.length===1){
+      ctx.beginPath();ctx.arc(s.pts[0].x*w,s.pts[0].y*h,s.width/2,0,Math.PI*2);ctx.fill();return;
+    }
+    for(var i=1;i<s.pts.length;i++){
+      var p0=s.pts[i-1],p1=s.pts[i];
+      ctx.lineWidth=s.width*(0.55+0.9*(p1.p||0.5));
+      ctx.beginPath();ctx.moveTo(p0.x*w,p0.y*h);ctx.lineTo(p1.x*w,p1.y*h);ctx.stroke();
+    }
+  });
+  ctx.globalCompositeOperation="source-over";
+}
+function initPaper(q){
+  var p=paperOf(q);
+  document.querySelectorAll("[data-paper]").forEach(function(b){
+    b.onclick=function(){p.tab=b.dataset.paper;p.showText=false;renderQuestion();};});
+  var tt=$("#tool-text");if(tt)tt.onclick=function(){p.showText=!p.showText;renderQuestion();};
+  if(p.showText){
+    var ta=$("#text-answer");
+    ta.oninput=function(){p.text=ta.value;
+      var a=state.answers[q.id]||{};if(ta.value.trim())a.done=true;state.answers[q.id]=a;renderStats();};
+    return;
+  }
+  var tp=$("#tool-pen"),te=$("#tool-eraser");
+  if(tp)tp.onclick=function(){pen.tool="pen";renderQuestion();};
+  if(te)te.onclick=function(){pen.tool="eraser";renderQuestion();};
+  document.querySelectorAll("[data-color]").forEach(function(b){
+    b.onclick=function(){pen.color=b.dataset.color;pen.tool="pen";renderQuestion();};});
+  document.querySelectorAll("[data-width]").forEach(function(b){
+    b.onclick=function(){pen.width=parseFloat(b.dataset.width);renderQuestion();};});
+  var tu=$("#tool-undo");if(tu)tu.onclick=function(){p[p.tab].pop();drawStrokes($("#paper-canvas"),p[p.tab]);};
+  var tc=$("#tool-clear");if(tc)tc.onclick=function(){p[p.tab]=[];drawStrokes($("#paper-canvas"),p[p.tab]);};
+  var tb=$("#tool-big");if(tb)tb.onclick=function(){p.big=!p.big;renderQuestion();};
+  var tpo=$("#tool-penonly");if(tpo)tpo.onclick=function(){pen.penOnly=!pen.penOnly;renderQuestion();};
+
+  var canvas=$("#paper-canvas");if(!canvas)return;
+  drawStrokes(canvas,p[p.tab]);
+  var drawing=null;
+  function pos(e){
+    var r=canvas.getBoundingClientRect();
+    return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height,
+            p:e.pressure&&e.pressure>0?e.pressure:0.5};
+  }
+  canvas.addEventListener("pointerdown",function(e){
+    if(pen.penOnly&&e.pointerType==="touch")return; /* 手指/手掌不误画，可滑动页面 */
+    e.preventDefault();
+    canvas.setPointerCapture(e.pointerId);
+    drawing={tool:pen.tool,color:pen.color,
+             width:pen.tool==="eraser"?pen.width*7:pen.width,pts:[pos(e)]};
+    p[p.tab].push(drawing);
+    drawStrokes(canvas,p[p.tab]);
+    var a=state.answers[q.id]||{};a.done=true;state.answers[q.id]=a;renderStats();renderNav();
+  });
+  canvas.addEventListener("pointermove",function(e){
+    if(!drawing)return;
+    e.preventDefault();
+    var evts=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+    evts.forEach(function(ev){drawing.pts.push(pos(ev));});
+    drawStrokes(canvas,p[p.tab]);
+  });
+  function end(e){if(drawing){drawing=null;}}
+  canvas.addEventListener("pointerup",end);
+  canvas.addEventListener("pointercancel",end);
+  canvas.addEventListener("contextmenu",function(e){e.preventDefault();});
+}
+
+/* ---------- 错题本 ---------- */
+function renderWrong(){
+  var list=wrongList(),box=$("#wrong-list");
+  if(!list.length){
+    box.innerHTML='<div class="empty">暂无错题 🎉<br>答错的客观题和自评“还需复习”的主观题会出现在这里。</div>';
+    return;
+  }
+  box.innerHTML=list.map(function(q){
+    return '<div class="wrongitem"><div class="m">第'+q.ch+"章 · "+CHAPTERS[q.ch]+" · "+TYPES[q.type]+
+      (isObjective(q)?"　正确答案："+esc(correctText(q)):"　（主观题待复习）")+"</div>"+
+      '<div class="q">'+esc(q.q)+"</div>"+
+      (isObjective(q)?'<div class="m" style="margin-top:6px">解析：'+esc(q.exp)+"</div>":"")+
+      '<div style="margin-top:9px"><button class="btn" data-jump="'+q.id+'">去重做这题</button></div></div>';
+  }).join("");
+  box.querySelectorAll("[data-jump]").forEach(function(b){
+    b.onclick=function(){
+      var id=parseInt(b.dataset.jump,10);
+      state.wrongOnly=true;state.ch=0;state.type="all";state.onlyUnanswered=false;
+      switchView("practice");refresh(id);
+      /* 重做：清掉旧作答以便重新判分（手写内容保留） */
+      var q=Q[id-1];
+      if(isObjective(q)){delete state.answers[id];renderQuestion();renderStats();}
+    };
+  });
+}
+function wrongText(){
+  var list=wrongList();
+  if(!list.length)return "暂无错题。";
+  return "微观经济学错题清单（共"+list.length+"题）\n\n"+list.map(function(q,i){
+    var s=(i+1)+". [第"+q.ch+"章 "+CHAPTERS[q.ch]+" · "+TYPES[q.type]+"]\n"+q.q;
+    if(isObjective(q))s+="\n正确答案："+correctText(q)+"\n解析："+q.exp;
+    else s+="\n参考答案：\n"+q.ans;
+    return s;
+  }).join("\n\n----------------\n\n");
+}
+
+/* ---------- 模拟考试 ---------- */
+function submitExam(){
+  state.examDone=true;
+  var obj=state.list.filter(isObjective),right=0,answered=0;
+  var byCh={};
+  obj.forEach(function(q){var a=ansOf(q);
+    if(!byCh[q.ch])byCh[q.ch]={t:0,r:0};
+    byCh[q.ch].t++;
+    if(a&&a.done){answered++;if(a.correct){right++;byCh[q.ch].r++;}}});
+  var subj=state.list.filter(function(q){return !isObjective(q)});
+  var score=obj.length?Math.round(right/obj.length*100):0;
+  var lines=Object.keys(byCh).map(function(c){
+    return "第"+c+"章 "+CHAPTERS[c]+"："+byCh[c].r+"/"+byCh[c].t;}).join("　·　");
+  $("#score-box").innerHTML='<div class="score"><div>模拟考试成绩（客观题）</div>'+
+    '<div class="big">'+score+' 分</div><div>答对 '+right+" / "+obj.length+" 题，已作答 "+answered+
+    " 题；本卷另含主观题 "+subj.length+" 道，请逐题对照标准答案自评。</div>"+
+    "<div style='margin-top:6px'>"+lines+"</div>"+
+    '<div style="margin-top:10px"><button class="btn" id="btn-exam-wrong">只看本卷错题</button> '+
+    '<button class="btn" id="btn-exam-again">再来一轮模拟</button></div></div>';
+  $("#btn-exam-wrong").onclick=function(){
+    state.wrongOnly=true;state.ch=0;state.type="all";refresh();};
+  $("#btn-exam-again").onclick=function(){startExam();};
+  renderFilters();renderQuestion();renderStats();renderWrong();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function startExam(){
+  state.mode="exam";state.examDone=false;state.startAt=Date.now();
+  $("#score-box").innerHTML="";
+  document.querySelectorAll("#mode-seg button").forEach(function(b){
+    b.classList.toggle("on",b.dataset.mode==="exam");});
+  refresh();shuffleList();renderQuestion();
+}
+
+/* ---------- 视图切换与初始化 ---------- */
+function switchView(v){
+  ["practice","review","wrong"].forEach(function(k){
+    $("#view-"+k).classList.toggle("hidden",k!==v);
+    $("#tab-"+k).classList.toggle("on",k===v);
+  });
+  if(v==="wrong")renderWrong();
+  window.scrollTo({top:0});
+}
+function tickTimer(){
+  var el=$("#timer");
+  if(state.mode!=="exam"||state.examDone){el.textContent="";return;}
+  var s=Math.floor((Date.now()-state.startAt)/1000);
+  el.textContent="⏱ 已用时 "+Math.floor(s/60)+"分"+("0"+(s%60)).slice(-2)+"秒";
+}
+function init(){
+  $("#tab-practice").onclick=function(){switchView("practice")};
+  $("#tab-review").onclick=function(){switchView("review")};
+  $("#tab-wrong").onclick=function(){switchView("wrong")};
+  document.querySelectorAll("#mode-seg button").forEach(function(b){
+    b.onclick=function(){
+      if(b.dataset.mode==="exam"){startExam();}
+      else{state.mode="practice";state.examDone=false;$("#score-box").innerHTML="";
+        document.querySelectorAll("#mode-seg button").forEach(function(x){
+          x.classList.toggle("on",x.dataset.mode==="practice");});
+        refresh();}
+    };
+  });
+  $("#btn-shuffle").onclick=function(){shuffleList();renderQuestion();};
+  $("#btn-unanswered").onclick=function(){
+    state.onlyUnanswered=!state.onlyUnanswered;refresh();};
+  $("#btn-submit-exam").onclick=submitExam;
+  $("#btn-reset").onclick=function(){
+    state.answers={};papers={};state.examDone=false;state.wrongOnly=false;
+    state.onlyUnanswered=false;$("#score-box").innerHTML="";refresh();renderWrong();};
+  $("#btn-retry-wrong").onclick=function(){
+    if(!wrongList().length)return;
+    state.wrongOnly=true;state.ch=0;state.type="all";state.onlyUnanswered=false;
+    switchView("practice");refresh();
+    /* 清除错题旧作答以便重判，手写保留 */
+    state.list.forEach(function(q){if(isObjective(q))delete state.answers[q.id];});
+    renderQuestion();renderStats();
+  };
+  $("#btn-copy-wrong").onclick=function(){
+    var t=wrongText();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){
+        $("#copy-note").textContent="已复制，可粘贴到笔记 App。";},
+        function(){$("#copy-note").textContent="复制失败，请用下载。";});
+    }else{$("#copy-note").textContent="当前环境不支持复制，请用下载。";}
+  };
+  $("#btn-download-wrong").onclick=function(){
+    var blob=new Blob([wrongText()],{type:"text/plain;charset=utf-8"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download="微观经济学错题清单.txt";a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  };
+  /* 名词表 */
+  var tbody=document.querySelector("#term-table tbody");
+  function renderTerms(kw){
+    tbody.innerHTML=TERMS.filter(function(t){
+      return !kw||t[0].indexOf(kw)>=0||t[1].indexOf(kw)>=0;
+    }).map(function(t){
+      return "<tr><td>"+esc(t[0])+"</td><td>"+esc(t[1])+"</td><td>第"+t[2]+"章</td></tr>";
+    }).join("")||'<tr><td colspan="3" style="color:var(--muted)">没有匹配的名词</td></tr>';
+  }
+  renderTerms("");
+  $("#term-search").oninput=function(){renderTerms(this.value.trim());};
+  /* 键盘 */
+  document.addEventListener("keydown",function(e){
+    if($("#view-practice").classList.contains("hidden"))return;
+    var tag=(e.target&&e.target.tagName)||"";
+    if(tag==="TEXTAREA"||tag==="INPUT")return;
+    var q=state.list[state.idx];if(!q)return;
+    if(e.key==="ArrowRight"&&state.idx<state.list.length-1){state.idx++;renderQuestion();}
+    else if(e.key==="ArrowLeft"&&state.idx>0){state.idx--;renderQuestion();}
+    else if(isObjective(q)&&/^[a-dA-D]$/.test(e.key)){
+      var i=e.key.toUpperCase().charCodeAt(0)-65;
+      if(i<q.opts.length)chooseOption(q,i);
+    }
+  });
+  var resizeT=null;
+  window.addEventListener("resize",function(){
+    clearTimeout(resizeT);resizeT=setTimeout(function(){
+      var c=$("#paper-canvas"),q=state.list[state.idx];
+      if(c&&q)drawStrokes(c,paperOf(q)[paperOf(q).tab]);
+    },160);
+  });
+  state.timerId=setInterval(tickTimer,1000);
+  refresh();renderWrong();
+}
+init();
+</script>
+</body>
+</html>
